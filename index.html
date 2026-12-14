@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARS – Univerzální řešič příkladů (Zápočet &amp; Zkouška)</title>
+<title>ARS – Zkouškový portál (Řešič + Moodle Kvíz + Ústní okruhy)</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -28,16 +28,16 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.45;
-    padding-bottom: 40px;
+    padding-bottom: 44px;
   }
   header {
-    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 65%, #2563eb 100%);
+    background: linear-gradient(135deg, #0f172a 0%, #312e81 48%, #1d4ed8 100%);
     color: #fff;
-    padding: 16px 24px;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+    padding: 15px 22px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
   }
   .header-inner {
-    max-width: 1240px;
+    max-width: 1260px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
@@ -45,12 +45,21 @@
     flex-wrap: wrap;
     gap: 10px;
   }
-  header h1 { font-size: 1.35rem; font-weight: 800; }
-  header p { font-size: 0.85rem; color: #dbeafe; }
+  header h1 { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.2px; }
+  header p { font-size: 0.84rem; color: #dbeafe; margin-top: 2px; }
+  .hdr-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hdr-pill {
+    font-size: 0.76rem;
+    font-weight: 700;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
 
   .tabs {
-    max-width: 1240px;
-    margin: 14px auto 0;
+    max-width: 1260px;
+    margin: 12px auto 0;
     padding: 0 16px;
     display: flex;
     flex-wrap: wrap;
@@ -60,15 +69,15 @@
     border: 1.5px solid var(--border);
     background: #fff;
     color: var(--muted);
-    padding: 8px 13px;
+    padding: 7px 11px;
     border-radius: 8px;
-    font-size: 0.86rem;
+    font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.15s;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
   .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
   .tab-btn.active {
@@ -77,34 +86,31 @@
     border-color: var(--primary);
     box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
   }
+  .tab-btn.quiz-tab.active { background: #7c3aed; border-color: #7c3aed; }
+  .tab-btn.oral-tab.active { background: #059669; border-color: #059669; }
   .badge {
-    font-size: 0.68rem;
-    padding: 1px 6px;
+    font-size: 0.65rem;
+    padding: 1px 5px;
     border-radius: 999px;
     font-weight: 800;
     text-transform: uppercase;
   }
-  .badge-zap { background: #fef08a; color: #854d0e; }
   .badge-zko { background: #ddd6fe; color: #5b21b6; }
+  .badge-zap { background: #fef08a; color: #854d0e; }
   .badge-teo { background: #bbf7d0; color: #166534; }
+  .badge-hot { background: #fecaca; color: #991b1b; }
 
-  main {
-    max-width: 1240px;
-    margin: 14px auto;
-    padding: 0 16px;
-  }
+  main { max-width: 1260px; margin: 13px auto; padding: 0 16px; }
   .panel { display: none; }
   .panel.active { display: block; }
 
   .layout-2 {
     display: grid;
-    grid-template-columns: 390px 1fr;
-    gap: 16px;
+    grid-template-columns: 385px 1fr;
+    gap: 15px;
     align-items: start;
   }
-  @media (max-width: 920px) {
-    .layout-2 { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 920px) { .layout-2 { grid-template-columns: 1fr; } }
 
   .card {
     background: var(--card);
@@ -112,48 +118,34 @@
     border-radius: 10px;
     padding: 14px 16px;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-    margin-bottom: 14px;
+    margin-bottom: 13px;
   }
   .card h2 {
-    font-size: 1.02rem;
+    font-size: 1rem;
     font-weight: 800;
     margin-bottom: 10px;
     color: var(--text);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
   }
-  .card h3 {
-    font-size: 0.92rem;
-    font-weight: 700;
-    margin: 10px 0 6px;
-    color: var(--primary);
-  }
+  .card h3 { font-size: 0.9rem; font-weight: 700; margin: 10px 0 6px; color: var(--primary); }
 
-  .form-group { margin-bottom: 10px; }
-  label {
-    display: block;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--muted);
-    margin-bottom: 3px;
-  }
-  input[type="text"], input[type="number"], select, textarea {
+  .form-group { margin-bottom: 9px; }
+  label { display: block; font-size: 0.79rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+  input[type="text"], input[type="number"], select {
     width: 100%;
     padding: 7px 10px;
     border: 1.5px solid var(--border);
     border-radius: 6px;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-family: "Cascadia Code", Consolas, monospace;
     color: var(--text);
     background: #f8fafc;
   }
-  input:focus, select:focus, textarea:focus {
-    outline: none;
-    border-color: var(--primary);
-    background: #fff;
-  }
+  input:focus, select:focus { outline: none; border-color: var(--primary); background: #fff; }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
@@ -161,18 +153,21 @@
     border: none;
     background: var(--primary);
     color: #fff;
-    padding: 9px 14px;
+    padding: 8px 14px;
     border-radius: 7px;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 700;
     cursor: pointer;
     transition: opacity 0.15s;
   }
   .btn:hover { opacity: 0.9; }
+  .btn-purple { background: var(--purple); }
+  .btn-green { background: var(--green); }
+  .btn-red { background: var(--red); }
   .btn-full { width: 100%; margin-top: 4px; }
   .btn-sm {
     padding: 4px 9px;
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     border-radius: 5px;
     background: #e2e8f0;
     color: #1e293b;
@@ -187,18 +182,13 @@
     border: none;
     padding: 4px 10px;
     border-radius: 5px;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     cursor: pointer;
     font-weight: 700;
   }
   .btn-copy:hover { background: #334155; }
 
-  .presets {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-bottom: 10px;
-  }
+  .presets { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
   .hint { font-size: 0.76rem; color: #64748b; margin-top: 2px; }
 
   .result-box {
@@ -214,49 +204,24 @@
   .result-box.red { background: var(--red-light); border-color: #fca5a5; border-left-color: var(--red); }
   .result-box.purple { background: var(--purple-light); border-color: #c4b5fd; border-left-color: var(--purple); }
 
-  .big-val {
-    font-family: "Cascadia Code", Consolas, monospace;
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: #0f172a;
-    margin: 3px 0;
-  }
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .kpi {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 10px;
-  }
-  .kpi .k-lbl { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
-  .kpi .k-val { font-family: "Cascadia Code", Consolas, monospace; font-size: 1.02rem; font-weight: 800; color: var(--primary); margin-top: 2px; }
+  .big-val { font-family: "Cascadia Code", Consolas, monospace; font-size: 1.03rem; font-weight: 800; color: #0f172a; margin: 3px 0; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+  .kpi .k-lbl { font-size: 0.73rem; color: var(--muted); font-weight: 700; }
+  .kpi .k-val { font-family: "Cascadia Code", Consolas, monospace; font-size: 1rem; font-weight: 800; color: var(--primary); margin-top: 2px; }
 
   table.mat-tbl {
     border-collapse: collapse;
     margin: 4px 0;
     font-family: "Cascadia Code", Consolas, monospace;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     border-left: 2.5px solid #0f172a;
     border-right: 2.5px solid #0f172a;
   }
-  table.mat-tbl td {
-    padding: 3px 9px;
-    text-align: right;
-  }
-  .mat-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    align-items: center;
-    margin: 6px 0;
-  }
+  table.mat-tbl td { padding: 3px 9px; text-align: right; }
+  .mat-row { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; margin: 6px 0; }
   .mat-block { display: flex; align-items: center; gap: 6px; }
-  .mat-name { font-weight: 800; font-size: 0.95rem; }
+  .mat-name { font-weight: 800; font-size: 0.93rem; }
 
   pre.code-out {
     background: #0f172a;
@@ -264,7 +229,7 @@
     padding: 10px 12px;
     border-radius: 8px;
     font-family: "Cascadia Code", Consolas, monospace;
-    font-size: 0.8rem;
+    font-size: 0.79rem;
     overflow-x: auto;
     line-height: 1.4;
     margin-top: 6px;
@@ -278,24 +243,59 @@
     margin: 8px 0;
   }
   .svg-box svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .err { background: var(--red-light); color: #991b1b; border: 1px solid #f87171; padding: 10px 12px; border-radius: 8px; font-weight: 700; }
 
-  .err {
-    background: var(--red-light);
-    color: #991b1b;
-    border: 1px solid #f87171;
-    padding: 10px 12px;
-    border-radius: 8px;
-    font-weight: 700;
+  /* QUIZ STYLES */
+  .quiz-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; margin-bottom: 12px;
+  }
+  .quiz-progress {
+    height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 12px;
+  }
+  .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, #7c3aed, #2563eb); transition: width 0.25s; }
+  .quiz-opt {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px; margin-bottom: 7px;
+    border: 1.5px solid var(--border); border-radius: 8px;
+    background: #f8fafc; cursor: pointer; transition: all 0.12s;
+    font-size: 0.9rem;
+  }
+  .quiz-opt:hover { border-color: var(--purple); background: #fff; }
+  .quiz-opt input { margin-top: 3px; width: auto; transform: scale(1.15); cursor: pointer; }
+  .quiz-opt.correct { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 700; }
+  .quiz-opt.wrong { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+  .quiz-opt.missed { background: #fffbeb; border-color: #f59e0b; border-style: dashed; }
+  .quiz-expl {
+    margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+    background: #eff6ff; border-left: 4px solid #2563eb; font-size: 0.86rem;
   }
 
-  /* Theory search */
-  .theo-item {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-    background: #fff;
+  /* ORAL EXAM STYLES */
+  details.oral-card {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 10px;
+    margin-bottom: 10px; overflow: hidden;
   }
+  details.oral-card[open] { border-color: #059669; box-shadow: 0 2px 8px rgba(5,150,105,0.1); }
+  details.oral-card summary {
+    padding: 12px 15px; font-weight: 800; font-size: 0.96rem; cursor: pointer;
+    background: #f8fafc; list-style: none; display: flex; justify-content: space-between; align-items: center;
+  }
+  details.oral-card[open] summary { background: #ecfdf5; color: #065f46; border-bottom: 1px solid #a7f3d0; }
+  .oral-body { padding: 12px 16px; font-size: 0.88rem; }
+  .oral-body ul { padding-left: 18px; margin: 5px 0 8px; }
+  .oral-body li { margin-bottom: 4px; }
+  .oral-pitch {
+    background: #eff6ff; border-left: 4px solid #2563eb; padding: 8px 11px;
+    border-radius: 0 6px 6px 0; margin-bottom: 9px; font-size: 0.86rem;
+  }
+  .oral-qa {
+    background: #fffbeb; border-left: 4px solid #d97706; padding: 8px 11px;
+    border-radius: 0 6px 6px 0; margin-top: 8px; font-size: 0.85rem;
+  }
+
+  /* THEORY SEARCH */
+  .theo-item { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; background: #fff; }
   .theo-q { font-weight: 800; color: #0f172a; margin-bottom: 4px; }
   .theo-a { color: #065f46; font-weight: 600; font-size: 0.9rem; }
   .theo-note { font-size: 0.8rem; color: #92400e; background: #fffbeb; padding: 3px 7px; border-radius: 4px; margin-top: 4px; display: inline-block; }
@@ -307,152 +307,73 @@
 <header>
   <div class="header-inner">
     <div>
-      <h1>ARS – Univerzální řešič příkladů &amp; tahák</h1>
-      <p>Zadej hodnoty ze zadání → okamžité výsledky krok za krokem, vykreslená schémata (SVG) a hotový MATLAB kód</p>
+      <h1>ARS – Zkouškový portál (VŠB-TUO 450-2034)</h1>
+      <p>Všech 5 typů početních příkladů + SVG schémata na papír + Simulátor Moodle kvízu + 8 okruhů ústní zkoušky</p>
     </div>
-    <div style="font-size:0.8rem; background:rgba(255,255,255,0.16); padding:6px 12px; border-radius:8px;">
-      <b>100% offline</b> • Ověřeno na reálných testech VŠB-TUO
+    <div class="hdr-badges">
+      <span class="hdr-pill">5 řešičů (MATLAB + SVG)</span>
+      <span class="hdr-pill">42 zkouškových otázek</span>
+      <span class="hdr-pill">8 ústních témat</span>
     </div>
   </div>
 </header>
 
 <nav class="tabs">
-  <button class="tab-btn active" onclick="showTab('pid', this)">1. PID → PSD (ZOBD) <span class="badge badge-zap">Zápočet</span></button>
-  <button class="tab-btn" onclick="showTab('ss', this)">2. Frobenius &amp; Jordan + Schéma <span class="badge badge-zap">Zápočet</span></button>
-  <button class="tab-btn" onclick="showTab('luen', this)">3. Luenbergerův pozorovatel <span class="badge badge-zko">Zkouška</span></button>
-  <button class="tab-btn" onclick="showTab('qual', this)">4. Kritéria Iₖ / ITAE + Margin <span class="badge badge-zko">Zkouška</span></button>
-  <button class="tab-btn" onclick="showTab('eq', this)">5. Stavová rovnice (Úplná/Hom.) <span class="badge badge-zko">Zkouška</span></button>
-  <button class="tab-btn" onclick="showTab('theo', this)">6. Vyhledávač teorie &amp; chytáků <span class="badge badge-teo">79 otázek</span></button>
+  <button class="tab-btn quiz-tab active" onclick="showTab('quiz', this)">Moodle Kvíz <span class="badge badge-hot">1. část</span></button>
+  <button class="tab-btn oral-tab" onclick="showTab('oral', this)">Ústní zkouška (8 témat) <span class="badge badge-teo">3. část</span></button>
+  <button class="tab-btn" onclick="showTab('luen', this)">1. Luenberger <span class="badge badge-zko">7 b</span></button>
+  <button class="tab-btn" onclick="showTab('qual', this)">2. Iₖ / ITAE + Margin <span class="badge badge-zko">7 b</span></button>
+  <button class="tab-btn" onclick="showTab('eq', this)">3. Stavová rovnice <span class="badge badge-zko">7 b</span></button>
+  <button class="tab-btn" onclick="showTab('ss', this)">4. Frobenius &amp; Jordan <span class="badge badge-zap">7 b</span></button>
+  <button class="tab-btn" onclick="showTab('pid', this)">5. PID → PSD <span class="badge badge-zap">7 b</span></button>
+  <button class="tab-btn" onclick="showTab('theo', this)">Vyhledávač teorie</button>
 </nav>
 
 <main>
 
-<!-- ==================== TAB 1: PID -> PSD ==================== -->
-<section id="tab-pid" class="panel active">
-  <div class="layout-2">
-    <div class="card">
-      <h2>Zadání: PID → PSD (ZOBD)</h2>
-      <div class="presets">
-        <button class="btn-sm" onclick="presetPID(1)">Zápočet 8.12. (A)</button>
-        <button class="btn-sm" onclick="presetPID(2)">Zápočet 8.12. (B)</button>
-        <button class="btn-sm" onclick="presetPID(3)">Zkouška 4.1.2022</button>
-        <button class="btn-sm" onclick="presetPID(4)">ars_postupy (str.4)</button>
+<!-- ==================== TAB: MOODLE QUIZ ==================== -->
+<section id="tab-quiz" class="panel active">
+  <div class="card">
+    <div class="quiz-bar">
+      <div>
+        <h2 style="margin-bottom:2px">Simulátor 1. části zkoušky (Teoretický Moodle test)</h2>
+        <div class="hint">Obsahuje všechny typy otázek z let 2022–2026 včetně grafů (Nyquist, nelinearity, Bode, MATLAB) a nových chytáků z prosince 2025.</div>
       </div>
-
-      <div class="form-group">
-        <label>Čitatel soustavy G(s) (koeficienty nebo výraz v s)</label>
-        <input type="text" id="pid-num" value="10" oninput="solvePID()">
+      <div style="display:flex; flex-wrap:wrap; gap:6px">
+        <button class="btn btn-purple" onclick="startQuiz('exam20')">Zkouška nanečisto (20 otázek)</button>
+        <button class="btn btn-red" onclick="startQuiz('traps')">Jen největší chytáky (14)</button>
+        <button class="btn btn-green" onclick="startQuiz('all')">Všech 42 otázek</button>
       </div>
-      <div class="form-group">
-        <label>Jmenovatel soustavy G(s) – polynom NEBO součin!</label>
-        <input type="text" id="pid-den" value="(s+5)(s+2)(s+1)" oninput="solvePID()">
-        <div class="hint">Funguje vše: <code>(s+5)(s+2)(s+1)</code>, <code>(5s+1)(2s+1)(s+1)</code>, <code>s^3+8s^2+17s+10</code> i koeficienty <code>1 8 17 10</code></div>
-      </div>
-
-      <div class="form-group">
-        <label>Tvar zadaného PID regulátoru</label>
-        <select id="pid-mode" onchange="togglePidMode(); solvePID()">
-          <option value="par">Paralelní: G_R(s) = Kp + Ki/s + Kd·s (nejčastější v testu!)</option>
-          <option value="ser">Sériový: G_R(s) = Kp · (1 + 1/(Ti·s) + Td·s)</option>
-        </select>
-      </div>
-
-      <div id="pid-par-inputs" class="row-3">
-        <div class="form-group">
-          <label>Kp (konstanta)</label>
-          <input type="number" step="any" id="pid-kp" value="1" oninput="solvePID()">
-        </div>
-        <div class="form-group">
-          <label>Ki (čitatel u 1/s)</label>
-          <input type="number" step="any" id="pid-ki" value="2" oninput="solvePID()">
-        </div>
-        <div class="form-group">
-          <label>Kd (u s)</label>
-          <input type="number" step="any" id="pid-kd" value="5" oninput="solvePID()">
-        </div>
-      </div>
-
-      <div id="pid-ser-inputs" class="row-3" style="display:none">
-        <div class="form-group">
-          <label>Kp</label>
-          <input type="number" step="any" id="pid-skp" value="1" oninput="solvePID()">
-        </div>
-        <div class="form-group">
-          <label>Ti</label>
-          <input type="number" step="any" id="pid-sti" value="0.5" oninput="solvePID()">
-        </div>
-        <div class="form-group">
-          <label>Td</label>
-          <input type="number" step="any" id="pid-std" value="5" oninput="solvePID()">
-        </div>
-      </div>
-
-      <div class="row-2">
-        <div class="form-group">
-          <label>Dělitel min(τ) pro T_s</label>
-          <input type="number" step="any" id="pid-div" value="10" oninput="solvePID()">
-          <div class="hint">10 = „10× menší než nejmenší τ“</div>
-        </div>
-        <div class="form-group">
-          <label>Vlastní T_s (nepovinné)</label>
-          <input type="text" id="pid-ts-override" placeholder="auto" oninput="solvePID()">
-        </div>
-      </div>
-
-      <button class="btn btn-full" onclick="solvePID()">Spočítat PSD regulátor</button>
     </div>
-
-    <div id="pid-output"></div>
+    <div class="quiz-progress"><div id="quiz-bar-fill" class="quiz-progress-fill" style="width:0%"></div></div>
+    <div id="quiz-area"></div>
   </div>
 </section>
 
-<!-- ==================== TAB 2: FROBENIUS & JORDAN ==================== -->
-<section id="tab-ss" class="panel">
-  <div class="layout-2">
-    <div class="card">
-      <h2>Zadání: Stavový popis G(s) → A, B, C, D</h2>
-      <div class="presets">
-        <button class="btn-sm" onclick="presetSS(1)">Zápočet 8.12. (Frob)</button>
-        <button class="btn-sm" onclick="presetSS(2)">Zápočet 8.12. (Jord)</button>
-        <button class="btn-sm" onclick="presetSS(3)">Zkouška (50s+1)</button>
-        <button class="btn-sm" onclick="presetSS(4)">2. řád (3s+2)/(6s²+7s+1)</button>
+<!-- ==================== TAB: ORAL EXAM (8 TOPICS) ==================== -->
+<section id="tab-oral" class="panel">
+  <div class="card">
+    <h2>
+      <span>Kompletně vypracovaných 8 okruhů k ústní zkoušce z ARS</span>
+      <div style="display:flex; gap:6px">
+        <button class="btn-sm" onclick="toggleAllOral(true)">Rozbalit vše</button>
+        <button class="btn-sm" onclick="toggleAllOral(false)">Sbalit vše</button>
       </div>
-
-      <div class="form-group">
-        <label>Čitatel G(s)</label>
-        <input type="text" id="ss-num" value="10" oninput="solveSS()">
-        <div class="hint">Např. <code>10</code>, <code>50s+1</code>, <code>3s+2</code> nebo koeficienty <code>50 1</code></div>
-      </div>
-      <div class="form-group">
-        <label>Jmenovatel G(s)</label>
-        <input type="text" id="ss-den" value="s^3+8s^2+17s+10" oninput="solveSS()">
-        <div class="hint">Např. <code>s^3+8s^2+17s+10</code>, <code>(s+3)(s+6)(s+8)</code>, <code>1 17 90 144</code></div>
-      </div>
-      <div class="form-group">
-        <label>Zobrazit tvar</label>
-        <select id="ss-which" onchange="solveSS()">
-          <option value="both">Oba (Frobeniův + Jordanův + obě SVG schémata)</option>
-          <option value="frob">Jen Frobeniův kanonický tvar</option>
-          <option value="jord">Jen Jordanův kanonický tvar</option>
-        </select>
-      </div>
-      <button class="btn btn-full" onclick="solveSS()">Převést &amp; vykreslit schéma</button>
-    </div>
-
-    <div id="ss-output"></div>
+    </h2>
+    <div class="hint">Podle oficiálního sylabu <code>temata_ustni_zkouska_ARS.pdf</code>. U každého tématu máš 30s osnovu co říct jako první, vzorce, schémata k tabuli a doplňující otázky zkoušejícího.</div>
   </div>
+  <div id="oral-list"></div>
 </section>
 
-<!-- ==================== TAB 3: LUENBERGER ==================== -->
+<!-- ==================== TAB 1: LUENBERGER ==================== -->
 <section id="tab-luen" class="panel">
   <div class="layout-2">
     <div class="card">
-      <h2>Zadání: Luenbergerův pozorovatel</h2>
+      <h2>Zadání: Luenbergerův pozorovatel (7 b)</h2>
       <div class="presets">
         <button class="btn-sm" onclick="presetLuen(1)">Zkouška (50s+1)/(s³+16s²+65s+50)</button>
         <button class="btn-sm" onclick="presetLuen(2)">Zápisky (2s+3)/(s³+15s²+50s+40)</button>
       </div>
-
       <div class="form-group">
         <label>Čitatel G(s)</label>
         <input type="text" id="luen-num" value="50s+1" oninput="solveLuen()">
@@ -475,23 +396,21 @@
           </select>
         </div>
       </div>
-      <button class="btn btn-full" onclick="solveLuen()">Navrhnout pozorovatele &amp; soustavu rovnic</button>
+      <button class="btn btn-full" onclick="solveLuen()">Navrhnout pozorovatele &amp; schéma</button>
     </div>
-
     <div id="luen-output"></div>
   </div>
 </section>
 
-<!-- ==================== TAB 4: INTEGRAL CRITERIA + MARGIN ==================== -->
+<!-- ==================== TAB 2: INTEGRAL CRITERIA + MARGIN ==================== -->
 <section id="tab-qual" class="panel">
   <div class="layout-2">
     <div class="card">
-      <h2>Zadání: Iₖ, ITAE + Margin (Gₘ, Pₘ, ω_F, ω_Ř)</h2>
+      <h2>Zadání: Iₖ, ITAE + Margin (7 b)</h2>
       <div class="presets">
         <button class="btn-sm" onclick="presetQual(1)">Zkouška 4.1.2022</button>
         <button class="btn-sm" onclick="presetQual(2)">ars_postupy (str. 1)</button>
       </div>
-
       <div class="form-group">
         <label>Čitatel soustavy G(s)</label>
         <input type="text" id="qual-num" value="1" oninput="solveQual()">
@@ -501,77 +420,131 @@
         <input type="text" id="qual-den" value="6s^3+11s^2+6s+1" oninput="solveQual()">
       </div>
       <div class="row-3">
-        <div class="form-group">
-          <label>Regulátor Kp</label>
-          <input type="number" step="any" id="qual-kp" value="5" oninput="solveQual()">
-        </div>
-        <div class="form-group">
-          <label>Ki (u 1/s)</label>
-          <input type="number" step="any" id="qual-ki" value="0.05" oninput="solveQual()">
-        </div>
-        <div class="form-group">
-          <label>Kd (u s)</label>
-          <input type="number" step="any" id="qual-kd" value="0" oninput="solveQual()">
-        </div>
+        <div class="form-group"><label>Kp</label><input type="number" step="any" id="qual-kp" value="5" oninput="solveQual()"></div>
+        <div class="form-group"><label>Ki (u 1/s)</label><input type="number" step="any" id="qual-ki" value="0.05" oninput="solveQual()"></div>
+        <div class="form-group"><label>Kd (u s)</label><input type="number" step="any" id="qual-kd" value="0" oninput="solveQual()"></div>
       </div>
       <div class="form-group">
         <label>Simulační čas T_stop [s]</label>
         <input type="number" step="any" id="qual-tstop" value="600" oninput="solveQual()">
-        <div class="hint">Zkontroluj v grafu níže, že se odchylka e(t) stihla ustálit na 0!</div>
+        <div class="hint">Sleduj koncovou odchylku e(T_stop) — měla by být blízko 0.</div>
       </div>
       <button class="btn btn-full" onclick="solveQual()">Spočítat kritéria &amp; bezpečnosti</button>
     </div>
-
     <div id="qual-output"></div>
   </div>
 </section>
 
-<!-- ==================== TAB 5: STATE EQUATION ==================== -->
+<!-- ==================== TAB 3: STATE EQUATION ==================== -->
 <section id="tab-eq" class="panel">
   <div class="layout-2">
     <div class="card">
-      <h2>Zadání: Úplná / Neúplná stavová rovnice</h2>
+      <h2>Zadání: Úplná / Neúplná stavová rovnice (7 b)</h2>
       <div class="presets">
-        <button class="btn-sm" onclick="presetEq(1)">ars_postupy (str. 2–3, 2×2)</button>
+        <button class="btn-sm" onclick="presetEq(1)">ars_postupy (str. 2–3)</button>
         <button class="btn-sm" onclick="presetEq(2)">Reálné póly (2×2)</button>
       </div>
       <div class="form-group">
-        <label>Matice A (řádky oddělené středníkem ;)</label>
+        <label>Matice A (řádky oddělené ;)</label>
         <input type="text" id="eq-A" value="-2 -1; 2 -0.5" oninput="solveEq()">
       </div>
       <div class="row-2">
-        <div class="form-group">
-          <label>Vektor B (sloupec)</label>
-          <input type="text" id="eq-B" value="1; 1" oninput="solveEq()">
-        </div>
-        <div class="form-group">
-          <label>Počáteční stav x(0)</label>
-          <input type="text" id="eq-x0" value="3; 1" oninput="solveEq()">
-        </div>
+        <div class="form-group"><label>Vektor B</label><input type="text" id="eq-B" value="1; 1" oninput="solveEq()"></div>
+        <div class="form-group"><label>Počáteční stav x(0)</label><input type="text" id="eq-x0" value="3; 1" oninput="solveEq()"></div>
       </div>
       <div class="row-2">
-        <div class="form-group">
-          <label>Skokový vstup u(t) = k·η(t)</label>
-          <input type="number" step="any" id="eq-u" value="3" oninput="solveEq()">
-          <div class="hint">Hodnota k (obraz U(s) = k/s)</div>
-        </div>
-        <div class="form-group">
-          <label>Čas grafu T [s]</label>
-          <input type="number" step="any" id="eq-T" value="6" oninput="solveEq()">
-        </div>
+        <div class="form-group"><label>Skok vstupu u(t)=k·η(t)</label><input type="number" step="any" id="eq-u" value="3" oninput="solveEq()"></div>
+        <div class="form-group"><label>Čas grafu T [s]</label><input type="number" step="any" id="eq-T" value="6" oninput="solveEq()"></div>
       </div>
-      <button class="btn btn-full" onclick="solveEq()">Vyřešit homogenní i úplnou rovnici</button>
+      <button class="btn btn-full" onclick="solveEq()">Vyřešit &amp; zobrazit Simulink schéma</button>
     </div>
-
     <div id="eq-output"></div>
   </div>
 </section>
 
-<!-- ==================== TAB 6: THEORY SEARCH ==================== -->
+<!-- ==================== TAB 4: FROBENIUS & JORDAN ==================== -->
+<section id="tab-ss" class="panel">
+  <div class="layout-2">
+    <div class="card">
+      <h2>Zadání: Frobeniův &amp; Jordanův tvar (7 b)</h2>
+      <div class="presets">
+        <button class="btn-sm" onclick="presetSS(3)">Zkouška (50s+1)</button>
+        <button class="btn-sm" onclick="presetSS(5)">Zkouška (5s+1)</button>
+        <button class="btn-sm" onclick="presetSS(1)">Zápočet (Frob)</button>
+        <button class="btn-sm" onclick="presetSS(2)">Zápočet (Jord)</button>
+      </div>
+      <div class="form-group">
+        <label>Čitatel G(s)</label>
+        <input type="text" id="ss-num" value="50s+1" oninput="solveSS()">
+      </div>
+      <div class="form-group">
+        <label>Jmenovatel G(s)</label>
+        <input type="text" id="ss-den" value="s^3+17s^2+80s+100" oninput="solveSS()">
+        <div class="hint">Např. <code>s^3+17s^2+80s+100</code>, <code>(s+3)(s+6)(s+8)</code> nebo <code>1 17 80 100</code></div>
+      </div>
+      <div class="form-group">
+        <label>Zobrazit tvar</label>
+        <select id="ss-which" onchange="solveSS()">
+          <option value="both">Oba (Frobeniův + Jordanův + obě SVG schémata)</option>
+          <option value="frob">Jen Frobeniův kanonický tvar</option>
+          <option value="jord">Jen Jordanův kanonický tvar</option>
+        </select>
+      </div>
+      <button class="btn btn-full" onclick="solveSS()">Převést &amp; vykreslit schéma</button>
+    </div>
+    <div id="ss-output"></div>
+  </div>
+</section>
+
+<!-- ==================== TAB 5: PID -> PSD ==================== -->
+<section id="tab-pid" class="panel">
+  <div class="layout-2">
+    <div class="card">
+      <h2>Zadání: PID → PSD (ZOBD, 7 b)</h2>
+      <div class="presets">
+        <button class="btn-sm" onclick="presetPID(3)">Zkouška 4.1.2022</button>
+        <button class="btn-sm" onclick="presetPID(1)">Zápočet 8.12. (A)</button>
+        <button class="btn-sm" onclick="presetPID(2)">Zápočet 8.12. (B)</button>
+        <button class="btn-sm" onclick="presetPID(4)">ars_postupy (str.4)</button>
+      </div>
+      <div class="form-group"><label>Čitatel G(s)</label><input type="text" id="pid-num" value="10" oninput="solvePID()"></div>
+      <div class="form-group">
+        <label>Jmenovatel G(s) – polynom NEBO součin!</label>
+        <input type="text" id="pid-den" value="(s+5)(s+2)(s+1)" oninput="solvePID()">
+        <div class="hint">Podporuje <code>(s+5)(s+2)(s+1)</code>, <code>(5s+1)(2s+1)(s+1)</code> i <code>1 8 17 10</code></div>
+      </div>
+      <div class="form-group">
+        <label>Tvar zadaného PID regulátoru</label>
+        <select id="pid-mode" onchange="togglePidMode(); solvePID()">
+          <option value="par">Paralelní: G_R(s) = Kp + Ki/s + Kd·s</option>
+          <option value="ser">Sériový: G_R(s) = Kp · (1 + 1/(Ti·s) + Td·s)</option>
+        </select>
+      </div>
+      <div id="pid-par-inputs" class="row-3">
+        <div class="form-group"><label>Kp</label><input type="number" step="any" id="pid-kp" value="5" oninput="solvePID()"></div>
+        <div class="form-group"><label>Ki (u 1/s)</label><input type="number" step="any" id="pid-ki" value="2" oninput="solvePID()"></div>
+        <div class="form-group"><label>Kd (u s)</label><input type="number" step="any" id="pid-kd" value="1" oninput="solvePID()"></div>
+      </div>
+      <div id="pid-ser-inputs" class="row-3" style="display:none">
+        <div class="form-group"><label>Kp</label><input type="number" step="any" id="pid-skp" value="5" oninput="solvePID()"></div>
+        <div class="form-group"><label>Ti</label><input type="number" step="any" id="pid-sti" value="2.5" oninput="solvePID()"></div>
+        <div class="form-group"><label>Td</label><input type="number" step="any" id="pid-std" value="0.2" oninput="solvePID()"></div>
+      </div>
+      <div class="row-2">
+        <div class="form-group"><label>Dělitel min(τ) pro T_s</label><input type="number" step="any" id="pid-div" value="10" oninput="solvePID()"></div>
+        <div class="form-group"><label>Vlastní T_s (volitelné)</label><input type="text" id="pid-ts-override" placeholder="auto" oninput="solvePID()"></div>
+      </div>
+      <button class="btn btn-full" onclick="solvePID()">Spočítat PSD regulátor</button>
+    </div>
+    <div id="pid-output"></div>
+  </div>
+</section>
+
+<!-- ==================== TAB: THEORY SEARCH ==================== -->
 <section id="tab-theo" class="panel">
   <div class="card">
-    <h2>Rychlý vyhledávač teoretických otázek a chytáků (Moodle ARS)</h2>
-    <input type="text" id="theo-search" placeholder="Zadej klíčové slovo (např. nyquist, 63, 72, astatismus, tření, podsunutí, dirac, frobeniův, michajlov, offline...)" oninput="renderTheory()">
+    <h2>Rychlý vyhledávač teoretických otázek a chytáků (včetně zkoušky 2025/26)</h2>
+    <input type="text" id="theo-search" placeholder="Hledej klíčové slovo (např. nyquist, 72, ustálení, regulace, podsunutí, luenberger, tření, frobeniův, numerické...)" oninput="renderTheory()">
     <div id="theo-count" class="hint" style="margin-top:6px"></div>
   </div>
   <div id="theo-list"></div>
@@ -602,107 +575,64 @@ function copyText(id, btn) {
   });
 }
 
-// Polynomial ops: descending powers [a_n, ..., a_0]
-function polyTrim(p) {
-  let i = 0;
-  while (i < p.length - 1 && Math.abs(p[i]) < 1e-12) i++;
-  return p.slice(i);
-}
+function polyTrim(p) { let i = 0; while (i < p.length - 1 && Math.abs(p[i]) < 1e-12) i++; return p.slice(i); }
 function polyAdd(a, b) {
-  const n = Math.max(a.length, b.length);
-  const res = new Array(n).fill(0);
+  const n = Math.max(a.length, b.length), res = new Array(n).fill(0);
   for (let i = 0; i < a.length; i++) res[n - a.length + i] += a[i];
   for (let i = 0; i < b.length; i++) res[n - b.length + i] += b[i];
   return polyTrim(res);
 }
-function polySub(a, b) {
-  return polyAdd(a, b.map(v => -v));
-}
+function polySub(a, b) { return polyAdd(a, b.map(v => -v)); }
 function polyMul(a, b) {
   const res = new Array(a.length + b.length - 1).fill(0);
-  for (let i = 0; i < a.length; i++)
-    for (let j = 0; j < b.length; j++)
-      res[i + j] += a[i] * b[j];
+  for (let i = 0; i < a.length; i++) for (let j = 0; j < b.length; j++) res[i + j] += a[i] * b[j];
   return polyTrim(res);
 }
 function polyScale(a, c) { return polyTrim(a.map(v => v * c)); }
-function polyEval(p, x) {
-  let v = 0;
-  for (const c of p) v = v * x + c;
-  return v;
-}
+function polyEval(p, x) { let v = 0; for (const c of p) v = v * x + c; return v; }
 function polyEvalComplex(p, re, im) {
   let rr = 0, ri = 0;
-  for (const c of p) {
-    const nr = rr * re - ri * im + c;
-    const ni = rr * im + ri * re;
-    rr = nr; ri = ni;
-  }
+  for (const c of p) { const nr = rr * re - ri * im + c; const ni = rr * im + ri * re; rr = nr; ri = ni; }
   return [rr, ri];
 }
-function polyDeriv(p) {
-  if (p.length <= 1) return [0];
-  const n = p.length - 1;
-  return p.slice(0, n).map((c, i) => c * (n - i));
-}
+function polyDeriv(p) { return p.length <= 1 ? [0] : p.slice(0, p.length - 1).map((c, i) => c * (p.length - 1 - i)); }
 function polyDiv(num, den) {
-  num = polyTrim(num.slice());
-  den = polyTrim(den);
+  num = polyTrim(num.slice()); den = polyTrim(den);
   if (den.length === 1 && Math.abs(den[0]) < 1e-14) throw new Error("Dělení nulovým polynomem");
   if (num.length < den.length) return { q: [0], r: num };
   const q = new Array(num.length - den.length + 1).fill(0);
   for (let i = 0; i < q.length; i++) {
-    const factor = num[i] / den[0];
-    q[i] = factor;
-    for (let j = 0; j < den.length; j++) num[i + j] -= factor * den[j];
+    const f = num[i] / den[0]; q[i] = f;
+    for (let j = 0; j < den.length; j++) num[i + j] -= f * den[j];
   }
   return { q: polyTrim(q), r: polyTrim(num) };
 }
 function polyToStr(p, v = "s") {
-  p = polyTrim(p);
-  const n = p.length - 1;
-  let out = "";
+  p = polyTrim(p); const n = p.length - 1; let out = "";
   for (let i = 0; i <= n; i++) {
-    const c = Number(p[i].toFixed(4));
-    if (Math.abs(c) < 1e-10) continue;
-    const deg = n - i;
-    const absC = Math.abs(c);
+    const c = Number(p[i].toFixed(4)); if (Math.abs(c) < 1e-10) continue;
+    const deg = n - i, absC = Math.abs(c);
     const sign = out === "" ? (c < 0 ? "-" : "") : (c < 0 ? " - " : " + ");
-    let term = "";
-    if (deg === 0) term = String(absC);
-    else if (deg === 1) term = (absC === 1 ? "" : absC) + v;
-    else term = (absC === 1 ? "" : absC) + v + "^" + deg;
+    let term = deg === 0 ? String(absC) : deg === 1 ? (absC === 1 ? "" : absC) + v : (absC === 1 ? "" : absC) + v + "^" + deg;
     out += sign + term;
   }
   return out || "0";
 }
 
-// Universal polynomial parser: accepts "1 8 17 10", "s^3+8s^2+17s+10", "(s+5)(s+2)(s+1)", "(5s+1)(2s+1)(s+1)"
 function parsePoly(raw) {
   let str = (raw || "").trim().replace(/,/g, ".").replace(/−/g, "-").replace(/²/g, "^2").replace(/³/g, "^3").replace(/⁴/g, "^4");
   if (!str) throw new Error("Prázdný vstup polynomu");
-  // If no 's' or 'p' or '(' -> treat as space/comma separated coefficients
-  if (!/[sp()^*/]/i.test(str) && /^[-+]?\d*\.?\d+(\s+[-+]?\d*\.?\d+)*$/.test(str)) {
-    return polyTrim(str.split(/\s+/).map(Number));
-  }
-  str = str.replace(/p/gi, "s").replace(/\s+/g, "");
-  // Insert explicit * where needed: 5s -> 5*s, )( -> )*(, s( -> s*(, )s -> )*s, 5( -> 5*(
-  str = str.replace(/(\d)(s)/gi, "$1*$2")
-           .replace(/(\d)\(/g, "$1*(")
-           .replace(/\)\(/g, ")*(")
-           .replace(/\)(s|\d)/gi, ")*$1")
-           .replace(/(s)\(/gi, "$1*(");
-
-  // Recursive descent parser returning polynomial array
+  if (!/[sp()^*/]/i.test(str) && /^[-+]?\d*\.?\d+(\s+[-+]?\d*\.?\d+)*$/.test(str)) return polyTrim(str.split(/\s+/).map(Number));
+  str = str.replace(/p/gi, "s").replace(/\s+/g, "")
+           .replace(/(\d)(s)/gi, "$1*$2").replace(/(\d)\(/g, "$1*(").replace(/\)\(/g, ")*(")
+           .replace(/\)(s|\d)/gi, ")*$1").replace(/(s)\(/gi, "$1*(");
   let pos = 0;
-  function peek() { return str[pos]; }
-  function consume(ch) { if (str[pos] === ch) { pos++; return true; } return false; }
-
+  const peek = () => str[pos];
+  const consume = ch => { if (str[pos] === ch) { pos++; return true; } return false; };
   function parseExpr() {
     let left = parseTerm();
     while (pos < str.length && (peek() === "+" || peek() === "-")) {
-      const op = str[pos++];
-      const right = parseTerm();
+      const op = str[pos++], right = parseTerm();
       left = op === "+" ? polyAdd(left, right) : polySub(left, right);
     }
     return left;
@@ -710,13 +640,9 @@ function parsePoly(raw) {
   function parseTerm() {
     let left = parseFactor();
     while (pos < str.length && (peek() === "*" || peek() === "/")) {
-      const op = str[pos++];
-      const right = parseFactor();
+      const op = str[pos++], right = parseFactor();
       if (op === "*") left = polyMul(left, right);
-      else {
-        if (right.length !== 1) throw new Error("V polynomu lze dělit jen číslem (např. (1/3)s+1)");
-        left = polyScale(left, 1 / right[0]);
-      }
+      else { if (right.length !== 1) throw new Error("V polynomu lze dělit jen číslem"); left = polyScale(left, 1 / right[0]); }
     }
     return left;
   }
@@ -725,186 +651,111 @@ function parsePoly(raw) {
     if (consume("-")) return polyScale(parseFactor(), -1);
     let base = parsePrimary();
     if (consume("^")) {
-      const expPoly = parseFactor();
-      if (expPoly.length !== 1 || !Number.isInteger(expPoly[0]) || expPoly[0] < 0)
-        throw new Error("Mocnina musí být nezáporné celé číslo");
-      let res = [1];
-      for (let k = 0; k < expPoly[0]; k++) res = polyMul(res, base);
+      const expP = parseFactor();
+      if (expP.length !== 1 || !Number.isInteger(expP[0]) || expP[0] < 0) throw new Error("Mocnina musí být celé kladné číslo");
+      let res = [1]; for (let k = 0; k < expP[0]; k++) res = polyMul(res, base);
       base = res;
     }
     return base;
   }
   function parsePrimary() {
-    if (consume("(")) {
-      const e = parseExpr();
-      if (!consume(")")) throw new Error("Chybí uzavírací závorka ')'");
-      return e;
-    }
-    if (peek() === "s" || peek() === "S") {
-      pos++;
-      return [1, 0];
-    }
+    if (consume("(")) { const e = parseExpr(); if (!consume(")")) throw new Error("Chybí ')'"); return e; }
+    if (peek() === "s" || peek() === "S") { pos++; return [1, 0]; }
     const m = str.slice(pos).match(/^(\d+(\.\d+)?|\.\d+)/);
-    if (m) {
-      pos += m[0].length;
-      return [parseFloat(m[0])];
-    }
-    throw new Error(`Neznámý znak '${str[pos]}' v polynomu "${raw}"`);
+    if (m) { pos += m[0].length; return [parseFloat(m[0])]; }
+    throw new Error(`Neznámý znak '${str[pos]}' v "${raw}"`);
   }
   const result = parseExpr();
-  if (pos < str.length) throw new Error(`Neočekávaný konec výrazu u '${str.slice(pos)}'`);
+  if (pos < str.length) throw new Error(`Neočekávaný zbytek '${str.slice(pos)}'`);
   return polyTrim(result);
 }
 
-// Durand-Kerner complex polynomial root finder
 function polyRoots(p) {
-  p = polyTrim(p);
-  const n = p.length - 1;
-  if (n <= 0) return [];
+  p = polyTrim(p); const n = p.length - 1; if (n <= 0) return [];
   const monic = p.map(c => c / p[0]);
   if (n === 1) return [{ re: -monic[1], im: 0 }];
   if (n === 2) {
-    const b = monic[1], c = monic[2];
-    const D = b * b - 4 * c;
-    if (D >= 0) {
-      const sd = Math.sqrt(D);
-      return [{ re: (-b - sd) / 2, im: 0 }, { re: (-b + sd) / 2, im: 0 }];
-    } else {
-      const sd = Math.sqrt(-D);
-      return [{ re: -b / 2, im: sd / 2 }, { re: -b / 2, im: -sd / 2 }];
-    }
+    const b = monic[1], c = monic[2], D = b * b - 4 * c;
+    return D >= 0
+      ? [{ re: (-b - Math.sqrt(D)) / 2, im: 0 }, { re: (-b + Math.sqrt(D)) / 2, im: 0 }]
+      : [{ re: -b / 2, im: Math.sqrt(-D) / 2 }, { re: -b / 2, im: -Math.sqrt(-D) / 2 }];
   }
-  // Initial guesses on circle with slight angle offset
-  const maxC = Math.max(...monic.slice(1).map(Math.abs));
-  const R = 1 + maxC;
-  let roots = [];
-  for (let k = 0; k < n; k++) {
-    const ang = (2 * Math.PI * k) / n + 0.137;
-    roots.push({ re: R * Math.cos(ang), im: R * Math.sin(ang) });
-  }
+  const R = 1 + Math.max(...monic.slice(1).map(Math.abs));
+  let roots = Array.from({ length: n }, (_, k) => ({ re: R * Math.cos((2 * Math.PI * k) / n + 0.137), im: R * Math.sin((2 * Math.PI * k) / n + 0.137) }));
   for (let iter = 0; iter < 500; iter++) {
-    let maxShift = 0;
+    let maxS = 0;
     for (let i = 0; i < n; i++) {
       const [fr, fi] = polyEvalComplex(monic, roots[i].re, roots[i].im);
       let dr = 1, di = 0;
       for (let j = 0; j < n; j++) {
         if (i === j) continue;
-        const xr = roots[i].re - roots[j].re;
-        const xi = roots[i].im - roots[j].im;
-        const nr = dr * xr - di * xi;
-        const ni = dr * xi + di * xr;
+        const xr = roots[i].re - roots[j].re, xi = roots[i].im - roots[j].im;
+        const nr = dr * xr - di * xi, ni = dr * xi + di * xr;
         dr = nr; di = ni;
       }
-      const denom = dr * dr + di * di + 1e-30;
-      const sr = (fr * dr + fi * di) / denom;
-      const si = (fi * dr - fr * di) / denom;
-      roots[i].re -= sr;
-      roots[i].im -= si;
-      maxShift = Math.max(maxShift, Math.hypot(sr, si));
+      const d2 = dr * dr + di * di + 1e-30;
+      const sr = (fr * dr + fi * di) / d2, si = (fi * dr - fr * di) / d2;
+      roots[i].re -= sr; roots[i].im -= si;
+      maxS = Math.max(maxS, Math.hypot(sr, si));
     }
-    if (maxShift < 1e-13) break;
+    if (maxS < 1e-13) break;
   }
-  // Clean near-zero imaginary parts
-  roots = roots.map(r => ({ re: Math.abs(r.re) < 1e-11 ? 0 : r.re, im: Math.abs(r.im) < 1e-7 ? 0 : r.im }));
-  roots.sort((a, b) => a.re - b.re || b.im - a.im);
-  return roots;
+  return roots.map(r => ({ re: Math.abs(r.re) < 1e-11 ? 0 : r.re, im: Math.abs(r.im) < 1e-7 ? 0 : r.im }))
+              .sort((a, b) => a.re - b.re || b.im - a.im);
 }
 
-// Matrix helpers
 function matMul(A, B) {
   const m = A.length, k = B.length, n = B[0].length;
   const C = Array.from({ length: m }, () => new Array(n).fill(0));
-  for (let i = 0; i < m; i++)
-    for (let j = 0; j < n; j++)
-      for (let t = 0; t < k; t++) C[i][j] += A[i][t] * B[t][j];
+  for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) for (let t = 0; t < k; t++) C[i][j] += A[i][t] * B[t][j];
   return C;
 }
 function matRank(M, tol = 1e-9) {
-  const A = M.map(r => r.slice());
-  const rows = A.length, cols = A[0].length;
-  let r = 0;
+  const A = M.map(r => r.slice()), rows = A.length, cols = A[0].length; let r = 0;
   for (let c = 0; c < cols && r < rows; c++) {
-    let piv = r;
-    for (let i = r + 1; i < rows; i++) if (Math.abs(A[i][c]) > Math.abs(A[piv][c])) piv = i;
+    let piv = r; for (let i = r + 1; i < rows; i++) if (Math.abs(A[i][c]) > Math.abs(A[piv][c])) piv = i;
     if (Math.abs(A[piv][c]) < tol) continue;
     [A[r], A[piv]] = [A[piv], A[r]];
-    const pv = A[r][c];
-    for (let j = c; j < cols; j++) A[r][j] /= pv;
-    for (let i = 0; i < rows; i++) {
-      if (i !== r && Math.abs(A[i][c]) > tol) {
-        const f = A[i][c];
-        for (let j = c; j < cols; j++) A[i][j] -= f * A[r][j];
-      }
-    }
+    const pv = A[r][c]; for (let j = c; j < cols; j++) A[r][j] /= pv;
+    for (let i = 0; i < rows; i++) if (i !== r && Math.abs(A[i][c]) > tol) { const f = A[i][c]; for (let j = c; j < cols; j++) A[i][j] -= f * A[r][j]; }
     r++;
   }
   return r;
 }
 function solveLinear(A_in, b_in) {
-  const n = A_in.length;
-  const A = A_in.map((r, i) => [...r, b_in[i]]);
+  const n = A_in.length, A = A_in.map((r, i) => [...r, b_in[i]]);
   for (let i = 0; i < n; i++) {
-    let piv = i;
-    for (let k = i + 1; k < n; k++) if (Math.abs(A[k][i]) > Math.abs(A[piv][i])) piv = k;
+    let piv = i; for (let k = i + 1; k < n; k++) if (Math.abs(A[k][i]) > Math.abs(A[piv][i])) piv = k;
     if (Math.abs(A[piv][i]) < 1e-12) throw new Error("Soustava rovnic je singulární (systém není pozorovatelný)");
     [A[i], A[piv]] = [A[piv], A[i]];
-    const pv = A[i][i];
-    for (let j = i; j <= n; j++) A[i][j] /= pv;
-    for (let k = 0; k < n; k++) {
-      if (k !== i) {
-        const f = A[k][i];
-        for (let j = i; j <= n; j++) A[k][j] -= f * A[i][j];
-      }
-    }
+    const pv = A[i][i]; for (let j = i; j <= n; j++) A[i][j] /= pv;
+    for (let k = 0; k < n; k++) if (k !== i) { const f = A[k][i]; for (let j = i; j <= n; j++) A[k][j] -= f * A[i][j]; }
   }
   return A.map(r => r[n]);
 }
-// Characteristic polynomial det(lambda*I - A) via Faddeev-LeVerrier
 function charPoly(A) {
-  const n = A.length;
-  const c = new Array(n + 1).fill(0);
-  c[0] = 1;
+  const n = A.length, c = new Array(n + 1).fill(0); c[0] = 1;
   let B = Array.from({ length: n }, () => new Array(n).fill(0));
   for (let k = 1; k <= n; k++) {
-    let M;
-    if (k === 1) M = A.map(r => r.slice());
-    else {
-      const B_plus = B.map((r, i) => r.map((v, j) => v + (i === j ? c[k - 1] : 0)));
-      M = matMul(A, B_plus);
-    }
-    let tr = 0;
-    for (let i = 0; i < n; i++) tr += M[i][i];
-    c[k] = -tr / k;
-    B = M;
+    const M = k === 1 ? A.map(r => r.slice()) : matMul(A, B.map((r, i) => r.map((v, j) => v + (i === j ? c[k - 1] : 0))));
+    let tr = 0; for (let i = 0; i < n; i++) tr += M[i][i];
+    c[k] = -tr / k; B = M;
   }
   return c;
 }
 function renderMatrixHTML(name, M) {
-  let rows = M.map(r => `<tr>${r.map(v => `<td>${fmt(v, 4)}</td>`).join("")}</tr>`).join("");
-  return `<div class="mat-block"><span class="mat-name">${name} =</span><table class="mat-tbl">${rows}</table></div>`;
+  return `<div class="mat-block"><span class="mat-name">${name} =</span><table class="mat-tbl">${M.map(r => `<tr>${r.map(v => `<td>${fmt(v, 4)}</td>`).join("")}</tr>`).join("")}</table></div>`;
 }
-
-// tf2ss in exact MATLAB convention: A has [-a_{n-1} ... -a_0] in row 0, subdiag 1s; B=[1;0;..], C=[b_{n-1} ... b_0]
 function tf2ssMatlab(num, den) {
-  den = polyTrim(den);
-  const a0lead = den[0];
-  den = den.map(v => v / a0lead);
-  num = num.map(v => v / a0lead);
-  const n = den.length - 1;
-  const { q, r } = polyDiv(num, den);
-  const D = q.length === 1 ? q[0] : 0;
-  // Pad remainder to length n
-  const bDesc = new Array(n).fill(0);
-  for (let i = 0; i < r.length; i++) bDesc[n - r.length + i] = r[i];
+  den = polyTrim(den); const lead = den[0]; den = den.map(v => v / lead); num = num.map(v => v / lead);
+  const n = den.length - 1, { q, r } = polyDiv(num, den), D = q.length === 1 ? q[0] : 0;
+  const bDesc = new Array(n).fill(0); for (let i = 0; i < r.length; i++) bDesc[n - r.length + i] = r[i];
   const A = Array.from({ length: n }, () => new Array(n).fill(0));
   for (let j = 0; j < n; j++) A[0][j] = -den[j + 1];
   for (let i = 1; i < n; i++) A[i][i - 1] = 1;
-  const B = Array.from({ length: n }, (_, i) => [i === 0 ? 1 : 0]);
-  const C = [bDesc.slice()];
-  return { A, B, C, D: [[D]], den, bDesc };
+  return { A, B: Array.from({ length: n }, (_, i) => [i === 0 ? 1 : 0]), C: [bDesc.slice()], D: [[D]], den, bDesc };
 }
 
-// Tab switching
 function showTab(name, btn) {
   document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -912,435 +763,107 @@ function showTab(name, btn) {
   if (btn) btn.classList.add("active");
 }
 
-// ==================== TAB 1: PID -> PSD ====================
-function togglePidMode() {
-  const m = document.getElementById("pid-mode").value;
-  document.getElementById("pid-par-inputs").style.display = m === "par" ? "grid" : "none";
-  document.getElementById("pid-ser-inputs").style.display = m === "ser" ? "grid" : "none";
-}
-function presetPID(n) {
-  document.getElementById("pid-mode").value = "par";
-  togglePidMode();
-  document.getElementById("pid-div").value = 10;
-  document.getElementById("pid-ts-override").value = "";
-  if (n === 1) {
-    document.getElementById("pid-num").value = "10";
-    document.getElementById("pid-den").value = "(s+5)(s+2)(s+1)";
-    document.getElementById("pid-kp").value = 1; document.getElementById("pid-ki").value = 2; document.getElementById("pid-kd").value = 5;
-  } else if (n === 2) {
-    document.getElementById("pid-num").value = "10";
-    document.getElementById("pid-den").value = "(5s+1)(2s+1)(s+1)";
-    document.getElementById("pid-kp").value = 5; document.getElementById("pid-ki").value = 2; document.getElementById("pid-kd").value = 1;
-  } else if (n === 3) {
-    document.getElementById("pid-num").value = "10";
-    document.getElementById("pid-den").value = "(s+5)(s+2)(s+1)";
-    document.getElementById("pid-kp").value = 5; document.getElementById("pid-ki").value = 2; document.getElementById("pid-kd").value = 1;
-  } else if (n === 4) {
-    document.getElementById("pid-num").value = "10";
-    document.getElementById("pid-den").value = "(5s+1)(2s+1)(s+1)";
-    document.getElementById("pid-kp").value = 1; document.getElementById("pid-ki").value = 2; document.getElementById("pid-kd").value = 5;
-  }
-  solvePID();
-}
-function solvePID() {
-  const out = document.getElementById("pid-output");
-  try {
-    const num = parsePoly(document.getElementById("pid-num").value);
-    const den = parsePoly(document.getElementById("pid-den").value);
-    const roots = polyRoots(den);
-    const taus = roots.map(r => 1 / Math.hypot(r.re, r.im)).filter(v => isFinite(v));
-    if (!taus.length) throw new Error("Jmenovatel nemá žádné nenulové póly.");
-    const tauMin = Math.min(...taus);
-    const div = parseFloat(document.getElementById("pid-div").value) || 10;
-    const tsOverride = document.getElementById("pid-ts-override").value.trim().replace(",", ".");
-    const Ts = tsOverride ? parseFloat(tsOverride) : tauMin / div;
+// ==================== SHARED SVG DIAGRAMS ====================
+const SVG_LUENBERGER = `<svg viewBox="0 0 430 175" width="420">
+  <defs>
+    <marker id="luK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#0f172a"/></marker>
+    <marker id="luR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/></marker>
+    <marker id="luG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#059669"/></marker>
+  </defs>
+  <text x="6" y="34" font-size="12" font-weight="800">u(t)</text>
+  <line x1="30" y1="30" x2="122" y2="30" stroke="#0f172a" stroke-width="1.8" marker-end="url(#luK)"/>
+  <circle cx="52" cy="30" r="3" fill="#0f172a"/>
+  <polyline points="52,30 52,110 72,110" fill="none" stroke="#0f172a" stroke-width="1.8" marker-end="url(#luK)"/>
+  <rect x="124" y="13" width="84" height="34" rx="5" fill="#dbeafe" stroke="#1e40af" stroke-width="1.8"/>
+  <text x="166" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">G(s)</text>
+  <line x1="208" y1="30" x2="395" y2="30" stroke="#0f172a" stroke-width="1.8" marker-end="url(#luK)"/>
+  <text x="399" y="34" font-size="12" font-weight="800">y(t)</text>
+  <rect x="74" y="95" width="32" height="30" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.7"/>
+  <text x="90" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">B</text>
+  <line x1="106" y1="110" x2="136" y2="110" stroke="#0f172a" stroke-width="1.7" marker-end="url(#luK)"/>
+  <circle cx="148" cy="110" r="10" fill="#fff" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="148" y="114" text-anchor="middle" font-size="12" font-weight="800">+</text>
+  <line x1="158" y1="110" x2="192" y2="110" stroke="#0f172a" stroke-width="1.7" marker-end="url(#luK)"/>
+  <text x="175" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">ẋₘ</text>
+  <rect x="194" y="92" width="38" height="36" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+  <text x="213" y="116" text-anchor="middle" font-size="18" font-weight="800" fill="#065f46">∫</text>
+  <line x1="232" y1="110" x2="294" y2="110" stroke="#0f172a" stroke-width="1.7" marker-end="url(#luK)"/>
+  <circle cx="264" cy="110" r="3" fill="#0f172a"/>
+  <polyline points="264,110 264,154 395,154" fill="none" stroke="#059669" stroke-width="1.7" marker-end="url(#luG)"/>
+  <text x="399" y="158" font-size="12" font-weight="800" fill="#065f46">xₘ(t)</text>
+  <polyline points="264,154 232,154" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+  <rect x="194" y="140" width="38" height="26" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+  <text x="213" y="157" text-anchor="middle" font-size="12" font-weight="800">A</text>
+  <polyline points="194,154 148,154 148,122" fill="none" stroke="#0f172a" stroke-width="1.6" marker-end="url(#luK)"/>
+  <rect x="296" y="95" width="32" height="30" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.7"/>
+  <text x="312" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">C</text>
+  <line x1="328" y1="110" x2="395" y2="110" stroke="#0f172a" stroke-width="1.7" marker-end="url(#luK)"/>
+  <text x="399" y="114" font-size="12" font-weight="800">yₘ(t)</text>
+  <circle cx="358" cy="30" r="3" fill="#dc2626"/>
+  <circle cx="358" cy="110" r="3" fill="#dc2626"/>
+  <circle cx="358" cy="68" r="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="344" y="59" font-size="11" font-weight="800" fill="#dc2626">+</text>
+  <text x="344" y="87" font-size="13" font-weight="800" fill="#dc2626">−</text>
+  <line x1="358" y1="30" x2="358" y2="56" stroke="#dc2626" stroke-width="1.7" marker-end="url(#luR)"/>
+  <line x1="358" y1="110" x2="358" y2="80" stroke="#dc2626" stroke-width="1.7" marker-end="url(#luR)"/>
+  <line x1="348" y1="68" x2="262" y2="68" stroke="#dc2626" stroke-width="1.7" marker-end="url(#luR)"/>
+  <rect x="224" y="54" width="36" height="28" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="242" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">L</text>
+  <polyline points="224,68 148,68 148,98" fill="none" stroke="#dc2626" stroke-width="1.7" marker-end="url(#luR)"/>
+</svg>`;
 
-    let Kp, Ki, Kd, Ti, Td;
-    if (document.getElementById("pid-mode").value === "par") {
-      Kp = parseFloat(document.getElementById("pid-kp").value);
-      Ki = parseFloat(document.getElementById("pid-ki").value);
-      Kd = parseFloat(document.getElementById("pid-kd").value);
-      Ti = Ki !== 0 ? Kp / Ki : Infinity;
-      Td = Kp !== 0 ? Kd / Kp : 0;
-    } else {
-      Kp = parseFloat(document.getElementById("pid-skp").value);
-      Ti = parseFloat(document.getElementById("pid-sti").value);
-      Td = parseFloat(document.getElementById("pid-std").value);
-      Ki = Ti !== 0 ? Kp / Ti : 0;
-      Kd = Kp * Td;
-    }
+const SVG_SIMULINK = `<svg viewBox="0 0 430 120" width="420">
+  <g transform="translate(8,8)">
+    <text x="72" y="11" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">Homogenní / Neúplná (u = 0)</text>
+    <rect x="54" y="30" width="36" height="32" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.7"/>
+    <text x="72" y="51" text-anchor="middle" font-size="16" font-weight="800" fill="#5b21b6">∫</text>
+    <line x1="72" y1="16" x2="72" y2="28" stroke="#dc2626" stroke-width="1.5" marker-end="url(#luR)"/>
+    <text x="86" y="25" font-size="9.5" font-weight="800" fill="#dc2626">x(0)</text>
+    <line x1="90" y1="46" x2="142" y2="46" stroke="#0f172a" stroke-width="1.6" marker-end="url(#luK)"/>
+    <text x="126" y="40" font-size="10" font-weight="800">x(t)</text>
+    <polyline points="116,46 116,92 90,92" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+    <rect x="54" y="79" width="36" height="25" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+    <text x="72" y="96" text-anchor="middle" font-size="11" font-weight="800">A</text>
+    <polyline points="54,92 22,92 22,46 52,46" fill="none" stroke="#0f172a" stroke-width="1.6" marker-end="url(#luK)"/>
+    <text x="20" y="40" font-size="10" font-weight="700">ẋ(t)</text>
+  </g>
+  <line x1="175" y1="12" x2="175" y2="112" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <g transform="translate(185,8)">
+    <text x="115" y="11" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">Úplné řešení (se vstupem u(t))</text>
+    <text x="2" y="50" font-size="10" font-weight="800">u(t)</text>
+    <line x1="25" y1="46" x2="44" y2="46" stroke="#0f172a" stroke-width="1.6" marker-end="url(#luK)"/>
+    <rect x="46" y="33" width="28" height="26" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+    <text x="60" y="50" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">B</text>
+    <line x1="74" y1="46" x2="94" y2="46" stroke="#0f172a" stroke-width="1.6" marker-end="url(#luK)"/>
+    <circle cx="104" cy="46" r="9" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="104" y="50" text-anchor="middle" font-size="11" font-weight="800">+</text>
+    <line x1="113" y1="46" x2="138" y2="46" stroke="#0f172a" stroke-width="1.6" marker-end="url(#luK)"/>
+    <rect x="140" y="30" width="36" height="32" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.7"/>
+    <text x="158" y="51" text-anchor="middle" font-size="16" font-weight="800" fill="#065f46">∫</text>
+    <line x1="158" y1="16" x2="158" y2="28" stroke="#dc2626" stroke-width="1.5" marker-end="url(#luR)"/>
+    <text x="172" y="25" font-size="9.5" font-weight="800" fill="#dc2626">x(0)</text>
+    <line x1="176" y1="46" x2="226" y2="46" stroke="#0f172a" stroke-width="1.6" marker-end="url(#luK)"/>
+    <text x="212" y="40" font-size="10" font-weight="800">x(t)</text>
+    <polyline points="200,46 200,92 176,92" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+    <rect x="140" y="79" width="36" height="25" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+    <text x="158" y="96" text-anchor="middle" font-size="11" font-weight="800">A</text>
+    <polyline points="140,92 104,92 104,57" fill="none" stroke="#0f172a" stroke-width="1.6" marker-end="url(#luK)"/>
+  </g>
+</svg>`;
 
-    const q0 = Kp * (1 + (isFinite(Ti) ? Ts / Ti : 0) + Td / Ts);
-    const q1 = -Kp * (1 + 2 * Td / Ts);
-    const q2 = Kp * (Td / Ts);
-    const checkSum = q0 + q1 + q2;
-
-    const eqStr = `u[k] = u[k-1]${fmtSigned(q0, 4)}${Math.abs(q0)>1e-10?'*e[k]':''}${fmtSigned(q1, 4)}${Math.abs(q1)>1e-10?'*e[k-1]':''}${fmtSigned(q2, 4)}${Math.abs(q2)>1e-10?'*e[k-2]':''}`;
-    const eqPretty = `u[k] = u[k - 1]${fmtSigned(q0, 4)} e[k]${fmtSigned(q1, 4)} e[k - 1]${fmtSigned(q2, 4)} e[k - 2]`;
-
-    const matlab = `%% Diskretizace PID na PSD (ZOBD, prirustkovy algoritmus)
-clear; clc;
-s = tf('s');
-cit = [${num.map(v => fmt(v, 6)).join(' ')}];
-jmen = [${den.map(v => fmt(v, 6)).join(' ')}];
-G = tf(cit, jmen)
-poly_soustavy = roots(jmen)
-cas_konst = 1 ./ abs(poly_soustavy)
-Ts = min(cas_konst) / ${div}
-Kp = ${Kp}; Ki = ${Ki}; Kd = ${Kd};
-Ti = Kp / Ki;
-Td = Kd / Kp;
-q0 = Kp * (1 + Ts/Ti + Td/Ts)
-q1 = -Kp * (1 + 2*Td/Ts)
-q2 = Kp * (Td/Ts)
-Grz = tf([q0 q1 q2], [1 -1 0], Ts, 'variable', 'z^-1')`;
-
-    out.innerHTML = `
-      <div class="card">
-        <h2>Výsledky pro přepsání do Moodle testu</h2>
-        <div class="kpi-grid">
-          <div class="kpi"><div class="k-lbl">Perioda vzorkování T_s</div><div class="k-val">${fmt(Ts, 6)} s</div></div>
-          <div class="kpi"><div class="k-lbl">q₀</div><div class="k-val">${fmt(q0, 4)}</div></div>
-          <div class="kpi"><div class="k-lbl">q₁</div><div class="k-val">${fmt(q1, 4)}</div></div>
-          <div class="kpi"><div class="k-lbl">q₂</div><div class="k-val">${fmt(q2, 4)}</div></div>
-        </div>
-
-        <div class="result-box">
-          <div style="font-size:0.8rem; font-weight:700; color:#065f46">Diferenční rovnice akčního zásahu (1 b):</div>
-          <div class="big-val">${eqPretty}</div>
-          <div class="hint">Zápis pro kopírování: <code>${eqStr}</code></div>
-        </div>
-
-        <div class="result-box blue">
-          <div style="font-size:0.82rem; font-weight:700; color:#1e40af; margin-bottom:4px">Mezivýpočty a kontrola (krok za krokem):</div>
-          <ul style="padding-left:18px; font-size:0.85rem">
-            <li><b>Rozbalený přenos:</b> G(s) = (${polyToStr(num)}) / (${polyToStr(den)})</li>
-            <li><b>Póly soustavy:</b> p = [ ${roots.map(r => r.im === 0 ? fmt(r.re, 4) : `${fmt(r.re,3)}±${fmt(Math.abs(r.im),3)}j`).join(", ")} ]</li>
-            <li><b>Časové konstanty τ = |1/p|:</b> [ ${taus.map(t => fmt(t, 4)).join(", ")} ] s → nejmenší τ<sub>min</sub> = <b>${fmt(tauMin, 4)} s</b> → T<sub>s</sub> = <b>${fmt(Ts, 6)} s</b></li>
-            <li><b>Parametry PID:</b> K<sub>p</sub> = ${fmt(Kp,4)}, K<sub>i</sub> = ${fmt(Ki,4)}, K<sub>d</sub> = ${fmt(Kd,4)} &nbsp;⇒&nbsp; <b>T<sub>I</sub> = K<sub>p</sub>/K<sub>i</sub> = ${fmt(Ti,4)}</b>, <b>T<sub>D</sub> = K<sub>d</sub>/K<sub>p</sub> = ${fmt(Td,4)}</b></li>
-            <li><b>Kontrola součtu:</b> q₀ + q₁ + q₂ = ${fmt(checkSum, 5)} (musí se rovnat K<sub>i</sub>·T<sub>s</sub> = ${fmt(Ki * Ts, 5)}) ✔</li>
-          </ul>
-        </div>
-
-        <h3>Hotový MATLAB kód <button class="btn-copy" onclick="copyText('pid-matlab', this)">Kopírovat</button></h3>
-        <pre class="code-out" id="pid-matlab">${matlab}</pre>
-      </div>`;
-  } catch (e) {
-    out.innerHTML = `<div class="err">Chyba vstupu: ${e.message}</div>`;
-  }
-}
-
-// ==================== TAB 2: FROBENIUS & JORDAN ====================
-function presetSS(n) {
-  if (n === 1) {
-    document.getElementById("ss-num").value = "10";
-    document.getElementById("ss-den").value = "s^3+8s^2+17s+10";
-    document.getElementById("ss-which").value = "both";
-  } else if (n === 2) {
-    document.getElementById("ss-num").value = "20";
-    document.getElementById("ss-den").value = "(s+3)(s+6)(s+8)";
-    document.getElementById("ss-which").value = "both";
-  } else if (n === 3) {
-    document.getElementById("ss-num").value = "50s+1";
-    document.getElementById("ss-den").value = "s^3+17s^2+80s+100";
-    document.getElementById("ss-which").value = "both";
-  } else if (n === 4) {
-    document.getElementById("ss-num").value = "3s+2";
-    document.getElementById("ss-den").value = "6s^2+7s+1";
-    document.getElementById("ss-which").value = "both";
-  }
-  solveSS();
-}
-
-function drawFrobeniusSVG(aAsc, bAsc, Dval) {
-  // aAsc = [a0, a1, ..., a_{n-1}], bAsc = [b0, b1, ..., b_{n-1}]
-  const n = aAsc.length;
-  const stepX = 115;
-  const startX = 115;
-  const W = Math.max(460, startX + n * stepX + 95);
-  const H = 225;
-  const midY = 112;
-
-  let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}">
-    <defs>
-      <marker id="arK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/></marker>
-      <marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/></marker>
-      <marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/></marker>
-    </defs>
-    <text x="10" y="${midY - 6}" font-size="12" font-weight="800" fill="#0f172a">u(t)</text>
-    <line x1="34" y1="${midY}" x2="62" y2="${midY}" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arK)"/>
-    <circle cx="74" cy="${midY}" r="11" fill="#eff6ff" stroke="#1e293b" stroke-width="1.6"/>
-    <text x="74" y="${midY+4}" text-anchor="middle" font-size="13" font-weight="800">+</text>
-    <line x1="85" y1="${midY}" x2="${startX - 4}" y2="${midY}" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arK)"/>
-    <text x="${(85+startX)/2}" y="${midY-8}" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">ẋ${n}</text>`;
-
-  const tapXs = [];
-  for (let idx = 0; idx < n; idx++) {
-    const stateNum = n - idx; // left-to-right integrator outputs: x_n, x_{n-1}, ..., x_1
-    const ix = startX + idx * stepX;
-    svg += `<rect x="${ix}" y="${midY-18}" width="36" height="36" rx="5" fill="#dbeafe" stroke="#1e40af" stroke-width="1.8"/>
-            <text x="${ix+18}" y="${midY+6}" text-anchor="middle" font-size="18" font-weight="800" fill="#1e40af">∫</text>`;
-    const tapX = ix + 36 + (idx === n - 1 ? 36 : (stepX - 36) / 2);
-    tapXs.push({ x: tapX, stateNum, k: stateNum - 1 });
-    if (idx < n - 1) {
-      const nextIx = startX + (idx + 1) * stepX;
-      svg += `<line x1="${ix+36}" y1="${midY}" x2="${nextIx-4}" y2="${midY}" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arK)"/>
-              <text x="${tapX}" y="${midY-9}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">x${stateNum}=ẋ${stateNum-1}</text>`;
-    } else {
-      svg += `<line x1="${ix+36}" y1="${midY}" x2="${tapX+10}" y2="${midY}" stroke="#1e293b" stroke-width="1.8"/>
-              <text x="${tapX}" y="${midY-9}" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">x1</text>`;
-    }
-    svg += `<circle cx="${tapX}" cy="${midY}" r="3.2" fill="#1e293b"/>`;
-  }
-
-  // Feedback branches (-a_k)
-  const fbY = 190;
-  let lastFbX = 74;
-  tapXs.forEach((t) => {
-    const val = -aAsc[t.k];
-    if (Math.abs(val) > 1e-10) {
-      lastFbX = Math.max(lastFbX, t.x);
-      svg += `<line x1="${t.x}" y1="${midY}" x2="${t.x}" y2="${fbY}" stroke="#dc2626" stroke-width="1.5"/>
-              <rect x="${t.x-26}" y="${midY+32}" width="52" height="22" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
-              <text x="${t.x}" y="${midY+47}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">${fmt(val, 3)}</text>`;
-    }
-  });
-  svg += `<polyline points="${lastFbX},${fbY} 74,${fbY} 74,${midY+13}" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arR)"/>`;
-  tapXs.forEach((t) => {
-    if (Math.abs(-aAsc[t.k]) > 1e-10 && t.x < lastFbX) {
-      svg += `<circle cx="${t.x}" cy="${fbY}" r="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
-              <text x="${t.x}" y="${fbY+3.5}" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">+</text>`;
-    }
-  });
-
-  // Output branches (b_k)
-  const outY = 30;
-  const activeOut = tapXs.filter(t => Math.abs(bAsc[t.k]) > 1e-10);
-  const outSumX = tapXs[tapXs.length - 1].x + 28;
-  if (activeOut.length > 0) {
-    const firstX = activeOut[0].x;
-    svg += `<line x1="${firstX}" y1="${outY}" x2="${outSumX - 11}" y2="${outY}" stroke="#2563eb" stroke-width="1.6"/>`;
-    activeOut.forEach((t, i) => {
-      const val = bAsc[t.k];
-      svg += `<line x1="${t.x}" y1="${midY}" x2="${t.x}" y2="${outY + (i === 0 && activeOut.length === 1 ? 0 : 8)}" stroke="#2563eb" stroke-width="1.5" ${i>0?'marker-end="url(#arB)"':''}/>
-              <rect x="${t.x-26}" y="${midY-58}" width="52" height="22" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
-              <text x="${t.x}" y="${midY-43}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">${fmt(val, 3)}</text>`;
-      if (i > 0) {
-        svg += `<circle cx="${t.x}" cy="${outY}" r="7.5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
-                <text x="${t.x}" y="${outY+3.5}" text-anchor="middle" font-size="10" font-weight="800" fill="#1e40af">+</text>`;
-      }
-    });
-  }
-  svg += `<line x1="${outSumX-11}" y1="${outY}" x2="${W-42}" y2="${outY}" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arB)"/>
-          <text x="${W-36}" y="${outY+4}" font-size="12" font-weight="800" fill="#0f172a">y(t)</text>`;
-  if (Math.abs(Dval) > 1e-10) {
-    svg += `<text x="${W/2}" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">+ přímá vazba D = ${fmt(Dval,4)} z u(t) do y(t)</text>`;
-  }
-  svg += `</svg>`;
-  return svg;
-}
-
-function drawJordanSVG(poles, residues, Dval) {
-  const n = poles.length;
-  const rowH = 74;
-  const W = 500;
-  const H = n * rowH + 26;
-  const midY = H / 2;
-
-  let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}">
-    <defs>
-      <marker id="jaK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/></marker>
-      <marker id="jaB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/></marker>
-      <marker id="jaR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/></marker>
-    </defs>
-    <text x="8" y="${midY+4}" font-size="12" font-weight="800" fill="#0f172a">u(t)</text>
-    <line x1="34" y1="${midY}" x2="62" y2="${midY}" stroke="#1e293b" stroke-width="1.8"/>
-    <line x1="62" y1="${34}" x2="62" y2="${34 + (n-1)*rowH}" stroke="#1e293b" stroke-width="1.8"/>`;
-
-  const outSumX = 415;
-  for (let i = 0; i < n; i++) {
-    const y = 34 + i * rowH;
-    svg += `<line x1="62" y1="${y}" x2="96" y2="${y}" stroke="#1e293b" stroke-width="1.6" marker-end="url(#jaK)"/>
-            <circle cx="107" cy="${y}" r="9.5" fill="#ecfdf5" stroke="#1e293b" stroke-width="1.5"/>
-            <text x="107" y="${y+4}" text-anchor="middle" font-size="11" font-weight="800">+</text>
-            <line x1="116.5" y1="${y}" x2="156" y2="${y}" stroke="#1e293b" stroke-width="1.6" marker-end="url(#jaK)"/>
-            <text x="136" y="${y-7}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">ẋ${i+1}</text>
-            <rect x="158" y="${y-16}" width="32" height="32" rx="5" fill="#d1fae5" stroke="#065f46" stroke-width="1.7"/>
-            <text x="174" y="${y+5}" text-anchor="middle" font-size="16" font-weight="800" fill="#065f46">∫</text>
-            <line x1="190" y1="${y}" x2="278" y2="${y}" stroke="#1e293b" stroke-width="1.6" marker-end="url(#jaK)"/>
-            <text x="225" y="${y-7}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">x${i+1}</text>
-            <circle cx="242" cy="${y}" r="3" fill="#1e293b"/>
-            <polyline points="242,${y} 242,${y+30} 198,${y+30}" fill="none" stroke="#dc2626" stroke-width="1.4"/>
-            <rect x="148" y="${y+20}" width="50" height="20" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
-            <text x="173" y="${y+34}" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">${fmt(poles[i], 3)}</text>
-            <polyline points="148,${y+30} 107,${y+30} 107,${y+12}" fill="none" stroke="#dc2626" stroke-width="1.4" marker-end="url(#jaR)"/>
-            <rect x="280" y="${y-12}" width="60" height="24" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
-            <text x="310" y="${y+4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">${fmt(residues[i], 4)}</text>`;
-    if (Math.abs(y - midY) < 2) {
-      svg += `<line x1="340" y1="${y}" x2="${outSumX-13}" y2="${y}" stroke="#2563eb" stroke-width="1.6" marker-end="url(#jaB)"/>`;
-    } else {
-      const targetY = y < midY ? midY - 12 : midY + 12;
-      svg += `<polyline points="340,${y} ${outSumX},${y} ${outSumX},${targetY}" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#jaB)"/>`;
-    }
-  }
-  svg += `<circle cx="${outSumX}" cy="${midY}" r="11" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7"/>
-          <text x="${outSumX}" y="${midY+4}" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">+</text>
-          <line x1="${outSumX+11}" y1="${midY}" x2="${W-44}" y2="${midY}" stroke="#2563eb" stroke-width="1.8" marker-end="url(#jaB)"/>
-          <text x="${W-38}" y="${midY+4}" font-size="12" font-weight="800" fill="#0f172a">y(t)</text>`;
-  if (Math.abs(Dval) > 1e-10) {
-    svg += `<text x="${W/2}" y="${H-6}" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">+ přímá vazba D = ${fmt(Dval,4)} z u(t) do y(t)</text>`;
-  }
-  svg += `</svg>`;
-  return svg;
-}
-
-function solveSS() {
-  const out = document.getElementById("ss-output");
-  try {
-    const numRaw = parsePoly(document.getElementById("ss-num").value);
-    const denRaw = parsePoly(document.getElementById("ss-den").value);
-    const which = document.getElementById("ss-which").value;
-    const n = denRaw.length - 1;
-    if (n < 1) throw new Error("Jmenovatel musí mít alespoň 1. stupeň (obsahovat s).");
-
-    const lead = denRaw[0];
-    const den = denRaw.map(v => v / lead);
-    const num = numRaw.map(v => v / lead);
-    const { q, r } = polyDiv(num, den);
-    const Dval = q.length === 1 ? q[0] : 0;
-
-    // Ascending coefficients: aAsc = [a0, a1, ..., a_{n-1}], bAsc = [b0, b1, ..., b_{n-1}]
-    const aAsc = den.slice(1).reverse();
-    const bPad = new Array(n).fill(0);
-    for (let i = 0; i < r.length; i++) bPad[n - r.length + i] = r[i];
-    const bAsc = bPad.slice().reverse();
-
-    // Frobenius matrices
-    const FROA = Array.from({ length: n }, () => new Array(n).fill(0));
-    for (let i = 0; i < n - 1; i++) FROA[i][i + 1] = 1;
-    for (let j = 0; j < n; j++) FROA[n - 1][j] = -aAsc[j];
-    const FROB = Array.from({ length: n }, (_, i) => [i === n - 1 ? 1 : 0]);
-    const FROC = [bAsc.slice()];
-    const FROD = [[Dval]];
-
-    let html = "";
-
-    if (which === "both" || which === "frob") {
-      const mFrob = `%% Frobeniuv kanonicky tvar
-cit = [${numRaw.map(v => fmt(v, 6)).join(' ')}];
-jmen = [${denRaw.map(v => fmt(v, 6)).join(' ')}];
-[A, B, C, D] = tf2ss(cit, jmen);
-FROA = rot90(A, 2)
-FROB = flipud(B)
-FROC = fliplr(C)
-FROD = D`;
-
-      html += `<div class="card">
-        <h2>A) Frobeniův kanonický tvar (přímé programování)</h2>
-        <div class="result-box blue">
-          <b>Normalizovaný přenos (u s<sup>${n}</sup> je 1):</b>
-          G(s) = (${polyToStr(r)}) / (${polyToStr(den)})${Math.abs(Dval)>1e-10 ? ` + ${fmt(Dval,4)}` : ""}
-        </div>
-        <div class="mat-row">
-          ${renderMatrixHTML("A", FROA)}
-          ${renderMatrixHTML("B", FROB)}
-          ${renderMatrixHTML("C", FROC)}
-          ${renderMatrixHTML("D", FROD)}
-        </div>
-        <h3>Vnitřní stavové schéma k obkreslení na papír (integrátory):</h3>
-        <div class="svg-box">${drawFrobeniusSVG(aAsc, bAsc, Dval)}</div>
-        <h3>MATLAB kód <button class="btn-copy" onclick="copyText('ss-mfrob', this)">Kopírovat</button></h3>
-        <pre class="code-out" id="ss-mfrob">${mFrob}</pre>
-      </div>`;
-    }
-
-    if (which === "both" || which === "jord") {
-      const roots = polyRoots(den);
-      const hasComplex = roots.some(rt => Math.abs(rt.im) > 1e-5);
-      let hasRepeated = false;
-      for (let i = 0; i < roots.length - 1; i++) {
-        if (Math.hypot(roots[i].re - roots[i + 1].re, roots[i].im - roots[i + 1].im) < 1e-4) hasRepeated = true;
-      }
-
-      if (hasComplex || hasRepeated) {
-        html += `<div class="card">
-          <h2>B) Jordanův kanonický tvar</h2>
-          <div class="result-box amber">
-            <b>Pozor:</b> Jmenovatel má ${hasComplex ? "komplexně sdružené póly" : "násobné póly"}:
-            p = [ ${roots.map(rt => rt.im === 0 ? fmt(rt.re, 4) : `${fmt(rt.re,4)}${rt.im>=0?'+':''}${fmt(rt.im,4)}j`).join(", ")} ].
-            V zápočtových úlohách na Jordanův tvar bývají jednoduché reálné póly – zkontroluj zadání nebo použij <code>[R,P,K]=residue(cit,jmen)</code> v MATLABu.
-          </div>
-        </div>`;
-      } else {
-        // Compute residues R_i = r(p_i) / den'(p_i)
-        const dDen = polyDeriv(den);
-        const pList = roots.map(rt => rt.re);
-        const RList = pList.map(p => polyEval(r, p) / polyEval(dDen, p));
-
-        const JORA = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => i === j ? pList[i] : 0));
-        const JORB = Array.from({ length: n }, () => [1]);
-        const JORC = [RList.slice()];
-        const JORD = [[Dval]];
-
-        const pfeRoot = pList.map((p, i) => `(${fmt(RList[i], 4)}) / (s ${p >= 0 ? '-' : '+'} ${fmt(Math.abs(p), 4)})`).join("  +  ");
-        const pfeTau = pList.map((p, i) => {
-          const tau = -1 / p;
-          const K = RList[i] * tau;
-          return `(${fmt(K, 4)}) / (${fmt(tau, 4)}s + 1)`;
-        }).join("  +  ");
-
-        const mJord = `%% Jordanuv kanonicky tvar
-cit = [${numRaw.map(v => fmt(v, 6)).join(' ')}];
-jmen = [${denRaw.map(v => fmt(v, 6)).join(' ')}];
-[R, P, K] = residue(cit, jmen)
-JORA = diag(P)
-JORB = ones(length(P), 1)
-JORC = R'
-if isempty(K), JORD = 0; else, JORD = K; end`;
-
-        html += `<div class="card">
-          <h2>B) Jordanův kanonický tvar (paralelní programování)</h2>
-          <div class="result-box">
-            <div><b>Parciální zlomky (tvar pro Jordanův tvar Rᵢ / (s − pᵢ)):</b></div>
-            <div style="font-family:Consolas,monospace; font-size:0.86rem; margin:3px 0">${pfeRoot}</div>
-            <div class="hint">Pro porovnání se zadáním ve tvaru časových konstant: ${pfeTau}</div>
-          </div>
-          <div class="mat-row">
-            ${renderMatrixHTML("A", JORA)}
-            ${renderMatrixHTML("B", JORB)}
-            ${renderMatrixHTML("C", JORC)}
-            ${renderMatrixHTML("D", JORD)}
-          </div>
-          <h3>Vnitřní stavové schéma k obkreslení na papír (paralelní větve):</h3>
-          <div class="svg-box">${drawJordanSVG(pList, RList, Dval)}</div>
-          <h3>MATLAB kód <button class="btn-copy" onclick="copyText('ss-mjord', this)">Kopírovat</button></h3>
-          <pre class="code-out" id="ss-mjord">${mJord}</pre>
-        </div>`;
-      }
-    }
-
-    out.innerHTML = html;
-  } catch (e) {
-    out.innerHTML = `<div class="err">Chyba vstupu: ${e.message}</div>`;
-  }
-}
-
-// ==================== TAB 3: LUENBERGER OBSERVER ====================
+// ==================== SOLVER 1: LUENBERGER ====================
 function presetLuen(n) {
   if (n === 1) {
     document.getElementById("luen-num").value = "50s+1";
     document.getElementById("luen-den").value = "s^3+16s^2+65s+50";
-    document.getElementById("luen-mult").value = 10;
-    document.getElementById("luen-form").value = "tf2ss";
   } else {
     document.getElementById("luen-num").value = "2s+3";
     document.getElementById("luen-den").value = "s^3+15s^2+50s+40";
-    document.getElementById("luen-mult").value = 10;
-    document.getElementById("luen-form").value = "tf2ss";
   }
+  document.getElementById("luen-mult").value = 10;
+  document.getElementById("luen-form").value = "tf2ss";
   solveLuen();
 }
-
 function solveLuen() {
   const out = document.getElementById("luen-output");
   try {
@@ -1354,55 +877,37 @@ function solveLuen() {
     const ss = tf2ssMatlab(num, den);
     let A = ss.A, B = ss.B, C = ss.C;
     if (form === "frob") {
-      // rot90(A,2), flipud(B), fliplr(C)
       A = A.slice().reverse().map(r => r.slice().reverse());
       B = B.slice().reverse();
       C = [C[0].slice().reverse()];
     }
 
-    // Observability matrix Ob = [C; C*A; C*A^2; ...]
-    const Ob = [];
-    let CAk = C.map(r => r.slice());
-    for (let k = 0; k < n; k++) {
-      Ob.push(CAk[0].slice());
-      CAk = matMul(CAk, A);
-    }
+    const Ob = []; let CAk = C.map(r => r.slice());
+    for (let k = 0; k < n; k++) { Ob.push(CAk[0].slice()); CAk = matMul(CAk, A); }
     const rk = matRank(Ob);
 
-    // Poles & time constants
     const roots = polyRoots(den);
     const tauSys = roots.map(r => 1 / Math.hypot(r.re, r.im));
     const tauObs = tauSys.map(t => t / mult);
     const targetPoles = roots.map(r => ({ re: r.re * mult, im: r.im * mult }));
 
-    // Build target characteristic polynomial prod(lambda - P_i)
     let pTarget = [1];
     for (let i = 0; i < targetPoles.length; i++) {
       const r = targetPoles[i];
-      if (Math.abs(r.im) < 1e-8) {
-        pTarget = polyMul(pTarget, [1, -r.re]);
-      } else {
-        // Pair with conjugate
-        pTarget = polyMul(pTarget, [1, -2 * r.re, r.re * r.re + r.im * r.im]);
-        i++; // skip conjugate partner
-      }
+      if (Math.abs(r.im) < 1e-8) pTarget = polyMul(pTarget, [1, -r.re]);
+      else { pTarget = polyMul(pTarget, [1, -2 * r.re, r.re * r.re + r.im * r.im]); i++; }
     }
 
-    // Exact affine decomposition: charPoly(A - L*C) = p0 + sum_j L_j * d_j
-    const p0 = charPoly(A);
-    const dCols = [];
+    const p0 = charPoly(A), dCols = [];
     for (let j = 0; j < n; j++) {
-      const Amod = A.map((row, rIdx) => row.map((v, cIdx) => v - (rIdx === j ? C[0][cIdx] : 0)));
+      const Amod = A.map((row, rI) => row.map((v, cI) => v - (rI === j ? C[0][cI] : 0)));
       const pj = charPoly(Amod);
       dCols.push(pj.map((v, k) => v - p0[k]));
     }
-
-    // Linear system M * L = rhs for coefficients k = 1..n (lambda^{n-1} .. lambda^0)
     const M = Array.from({ length: n }, (_, row) => Array.from({ length: n }, (_, col) => dCols[col][row + 1]));
     const rhs = Array.from({ length: n }, (_, row) => pTarget[row + 1] - p0[row + 1]);
     const L = solveLinear(M, rhs);
 
-    // Build human-readable system of equations (exact Moodle requirement!)
     const eqLines = [];
     for (let row = 0; row < n; row++) {
       let lhs = "";
@@ -1418,7 +923,6 @@ function solveLuen() {
       eqLines.push(`(${lhs}) == ${fmt(pTarget[row + 1], 4)}`);
     }
 
-    // Observer dynamics matrix A* = A - L*C and verification
     const Astar = A.map((row, i) => row.map((v, j) => v - L[i] * C[0][j]));
     const checkPoles = polyRoots(charPoly(Astar));
 
@@ -1429,8 +933,7 @@ L = [${Array.from({length:n},(_,i)=>'L'+(i+1)).join('; ')}];
 cit = [${num.map(v=>fmt(v,6)).join(' ')}];
 jmen = [${den.map(v=>fmt(v,6)).join(' ')}];
 [A, B, C, D] = tf2ss(cit, jmen);${form==='frob' ? '\nA = rot90(A,2); B = flipud(B); C = fliplr(C);' : ''}
-Ob = obsv(A, C);
-hodnost_pozorovatelnosti = rank(Ob)
+hodnost_pozorovatelnosti = rank(obsv(A, C))
 poly_soustavy = roots(jmen)
 tau_soustavy = 1 ./ abs(poly_soustavy)
 tau_pozorovatele = tau_soustavy / ${mult}
@@ -1442,72 +945,47 @@ koef = fliplr(coeffs(char_pol, lambda));
 sol = solve(koef(2:end) == cilovy_pol(2:end), [${Array.from({length:n},(_,i)=>'L'+(i+1)).join(' ')}]);
 L_vysl = [${Array.from({length:n},(_,i)=>`double(sol.L${i+1})`).join('; ')}]`;
 
-    out.innerHTML = `
-      <div class="card">
-        <h2>Výsledky: Luenbergerův pozorovatel</h2>
-        <div class="kpi-grid">
-          <div class="kpi"><div class="k-lbl">Pozorovatelnost</div><div class="k-val" style="color:${rk===n?'#059669':'#dc2626'}">rank = ${rk}/${n} (${rk===n?'ANO ✔':'NE ✖'})</div></div>
-          <div class="kpi"><div class="k-lbl">τ soustavy [s]</div><div class="k-val" style="font-size:0.88rem">[${tauSys.map(t=>fmt(t,4)).join(', ')}]</div></div>
-          <div class="kpi"><div class="k-lbl">τ pozorovatele (${mult}×)</div><div class="k-val" style="font-size:0.88rem">[${tauObs.map(t=>fmt(t,4)).join(', ')}]</div></div>
-        </div>
-
-        <div class="result-box">
-          <div style="font-size:0.82rem; font-weight:700; color:#065f46">Výsledná matice (vektor) L:</div>
-          <div class="big-val">L = [ ${L.map(v => fmt(v, 4)).join(";  ")} ]</div>
-          <div class="hint">Kontrola vlastních čísel A* = A − L·C: [ ${checkPoles.map(p => p.im===0?fmt(p.re,3):`${fmt(p.re,2)}±${fmt(Math.abs(p.im),2)}j`).join(", ")} ] ✔</div>
-        </div>
-
-        <div class="result-box blue">
-          <div style="font-size:0.82rem; font-weight:700; color:#1e40af; margin-bottom:4px">Soustava rovnic pro výpočet L (vyžadováno v Moodle postupu!):</div>
-          <pre style="background:#fff; color:#0f172a; padding:8px; border-radius:6px; border:1px solid #93c5fd; font-size:0.88rem; font-family:Consolas,monospace">${eqLines.join("\n")}</pre>
-          <div class="hint" style="margin-top:4px">Požadovaný charakteristický polynom pozorovatele: <code>${polyToStr(pTarget, "λ")}</code></div>
-        </div>
-
-        <div class="mat-row">
-          ${renderMatrixHTML("A", A)}
-          ${renderMatrixHTML("C", C)}
-          ${renderMatrixHTML("A* = A − LC", Astar)}
-        </div>
-
-        <h3>Hotový MATLAB kód <button class="btn-copy" onclick="copyText('luen-matlab', this)">Kopírovat</button></h3>
-        <pre class="code-out" id="luen-matlab">${matlab}</pre>
-      </div>`;
-  } catch (e) {
-    out.innerHTML = `<div class="err">Chyba výpočtu: ${e.message}</div>`;
-  }
+    out.innerHTML = `<div class="card">
+      <h2>Výsledky: Luenbergerův pozorovatel</h2>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-lbl">Pozorovatelnost</div><div class="k-val" style="color:${rk===n?'#059669':'#dc2626'}">rank = ${rk}/${n} (${rk===n?'ANO ✔':'NE ✖'})</div></div>
+        <div class="kpi"><div class="k-lbl">τ soustavy [s]</div><div class="k-val" style="font-size:0.86rem">[${tauSys.map(t=>fmt(t,4)).join(', ')}]</div></div>
+        <div class="kpi"><div class="k-lbl">τ pozorovatele (${mult}×)</div><div class="k-val" style="font-size:0.86rem">[${tauObs.map(t=>fmt(t,4)).join(', ')}]</div></div>
+      </div>
+      <div class="result-box">
+        <div style="font-size:0.8rem; font-weight:700; color:#065f46">Výsledná matice L (4 b):</div>
+        <div class="big-val">L = [ ${L.map(v => fmt(v, 4)).join(";  ")} ]</div>
+        <div class="hint">Kontrola eig(A − L·C): [ ${checkPoles.map(p => p.im===0?fmt(p.re,3):`${fmt(p.re,2)}±${fmt(Math.abs(p.im),2)}j`).join(", ")} ] ✔</div>
+      </div>
+      <div class="result-box blue">
+        <div style="font-size:0.8rem; font-weight:700; color:#1e40af; margin-bottom:4px">Soustava rovnic pro L (vyžadováno v Moodle postupu!):</div>
+        <pre style="background:#fff; color:#0f172a; padding:8px; border-radius:6px; border:1px solid #93c5fd; font-size:0.86rem; font-family:Consolas,monospace">${eqLines.join("\n")}</pre>
+      </div>
+      <div class="mat-row">${renderMatrixHTML("A", A)}${renderMatrixHTML("C", C)}${renderMatrixHTML("A* = A−LC", Astar)}</div>
+      <h3>Schéma zapojení pozorovatele k obkreslení na papír (2 b):</h3>
+      <div class="svg-box">${SVG_LUENBERGER}</div>
+      <h3>Hotový MATLAB kód <button class="btn-copy" onclick="copyText('luen-matlab', this)">Kopírovat</button></h3>
+      <pre class="code-out" id="luen-matlab">${matlab}</pre>
+    </div>`;
+  } catch (e) { out.innerHTML = `<div class="err">Chyba výpočtu: ${e.message}</div>`; }
 }
 
-// ==================== TAB 4: INTEGRAL CRITERIA + MARGIN ====================
+// ==================== SOLVER 2: QUALITY + MARGIN ====================
 function presetQual(n) {
   if (n === 1) {
-    document.getElementById("qual-num").value = "1";
-    document.getElementById("qual-den").value = "6s^3+11s^2+6s+1";
-    document.getElementById("qual-kp").value = 5;
-    document.getElementById("qual-ki").value = 0.05;
-    document.getElementById("qual-kd").value = 0;
-    document.getElementById("qual-tstop").value = 600;
+    document.getElementById("qual-num").value = "1"; document.getElementById("qual-den").value = "6s^3+11s^2+6s+1";
+    document.getElementById("qual-kp").value = 5; document.getElementById("qual-ki").value = 0.05; document.getElementById("qual-kd").value = 0; document.getElementById("qual-tstop").value = 600;
   } else {
-    document.getElementById("qual-num").value = "5";
-    document.getElementById("qual-den").value = "6s^3+11s^2+6s+1";
-    document.getElementById("qual-kp").value = 0.245;
-    document.getElementById("qual-ki").value = 0.1;
-    document.getElementById("qual-kd").value = 0;
-    document.getElementById("qual-tstop").value = 60;
+    document.getElementById("qual-num").value = "5"; document.getElementById("qual-den").value = "6s^3+11s^2+6s+1";
+    document.getElementById("qual-kp").value = 0.245; document.getElementById("qual-ki").value = 0.1; document.getElementById("qual-kd").value = 0; document.getElementById("qual-tstop").value = 60;
   }
   solveQual();
 }
-
 function evalGoFreq(numGo, denGo, w) {
-  const [nr, ni] = polyEvalComplex(numGo, 0, w);
-  const [dr, di] = polyEvalComplex(denGo, 0, w);
-  const d2 = dr * dr + di * di;
-  const re = (nr * dr + ni * di) / d2;
-  const im = (ni * dr - nr * di) / d2;
-  const mag = Math.hypot(re, im);
-  const phaseDeg = Math.atan2(im, re) * 180 / Math.PI;
-  return { re, im, mag, phaseDeg };
+  const [nr, ni] = polyEvalComplex(numGo, 0, w), [dr, di] = polyEvalComplex(denGo, 0, w), d2 = dr * dr + di * di;
+  const re = (nr * dr + ni * di) / d2, im = (ni * dr - nr * di) / d2;
+  return { re, im, mag: Math.hypot(re, im), phaseDeg: Math.atan2(im, re) * 180 / Math.PI };
 }
-
 function solveQual() {
   const out = document.getElementById("qual-output");
   try {
@@ -1518,133 +996,70 @@ function solveQual() {
     const Kd = parseFloat(document.getElementById("qual-kd").value) || 0;
     const tstop = parseFloat(document.getElementById("qual-tstop").value) || 100;
 
-    // Regulator Gr(s) = (Kd*s^2 + Kp*s + Ki) / s  (or just Kd*s+Kp if Ki==0)
     const numGr = Ki !== 0 ? polyTrim([Kd, Kp, Ki]) : polyTrim([Kd, Kp]);
     const denGr = Ki !== 0 ? [1, 0] : [1];
+    const numGo = polyMul(numG, numGr), denGo = polyMul(denG, denGr);
+    const numGe = denGo, denGe = polyAdd(denGo, numGo);
+    if (numGe.length > denGe.length) throw new Error("Uzavřený systém není kauzální.");
 
-    const numGo = polyMul(numG, numGr);
-    const denGo = polyMul(denG, denGr);
-    // Ge(s) = 1 / (1 + Go) = denGo / (denGo + numGo)
-    const numGe = denGo;
-    const denGe = polyAdd(denGo, numGo);
-
-    if (numGe.length > denGe.length) throw new Error("Uzavřený systém není kauzální (stupeň čitatele > jmenovatele).");
-
-    // 1) Margins: scan log-spaced frequencies w in [1e-4, 1e4]
     let wF = NaN, Gm = Infinity, wR = NaN, Pm = Infinity;
-    const Nscan = 4000;
-    let prevW = 1e-4;
-    let prev = evalGoFreq(numGo, denGo, prevW);
-    for (let i = 1; i <= Nscan; i++) {
-      const w = 1e-4 * Math.pow(1e8, i / Nscan);
-      const cur = evalGoFreq(numGo, denGo, w);
-      // Gain crossover: mag crosses 1
+    let prevW = 1e-4, prev = evalGoFreq(numGo, denGo, prevW);
+    for (let i = 1; i <= 4000; i++) {
+      const w = 1e-4 * Math.pow(1e8, i / 4000), cur = evalGoFreq(numGo, denGo, w);
       if ((prev.mag - 1) * (cur.mag - 1) <= 0 && isNaN(wR)) {
         let lo = prevW, hi = w;
-        for (let b = 0; b < 50; b++) {
-          const mid = (lo + hi) / 2;
-          const m = evalGoFreq(numGo, denGo, mid);
-          if ((evalGoFreq(numGo, denGo, lo).mag - 1) * (m.mag - 1) <= 0) hi = mid; else lo = mid;
-        }
+        for (let b = 0; b < 50; b++) { const mid = (lo + hi) / 2; if ((evalGoFreq(numGo, denGo, lo).mag - 1) * (evalGoFreq(numGo, denGo, mid).mag - 1) <= 0) hi = mid; else lo = mid; }
         wR = (lo + hi) / 2;
-        const atR = evalGoFreq(numGo, denGo, wR);
-        let ph = atR.phaseDeg;
-        while (ph > 0) ph -= 360;
-        Pm = 180 + ph;
+        let ph = evalGoFreq(numGo, denGo, wR).phaseDeg; while (ph > 0) ph -= 360; Pm = 180 + ph;
       }
-      // Phase crossover: im crosses 0 while re < 0
       if (prev.re < 0 && cur.re < 0 && prev.im * cur.im <= 0 && isNaN(wF)) {
         let lo = prevW, hi = w;
-        for (let b = 0; b < 50; b++) {
-          const mid = (lo + hi) / 2;
-          const m = evalGoFreq(numGo, denGo, mid);
-          if (evalGoFreq(numGo, denGo, lo).im * m.im <= 0) hi = mid; else lo = mid;
-        }
-        wF = (lo + hi) / 2;
-        const atF = evalGoFreq(numGo, denGo, wF);
-        Gm = 1 / atF.mag;
+        for (let b = 0; b < 50; b++) { const mid = (lo + hi) / 2; if (evalGoFreq(numGo, denGo, lo).im * evalGoFreq(numGo, denGo, mid).im <= 0) hi = mid; else lo = mid; }
+        wF = (lo + hi) / 2; Gm = 1 / evalGoFreq(numGo, denGo, wF).mag;
       }
       prevW = w; prev = cur;
     }
 
-    // 2) Step response of Ge(s) via RK4
-    const ss = tf2ssMatlab(numGe, denGe);
-    const A = ss.A, B = ss.B, C = ss.C[0], D = ss.D[0][0];
-    const n = A.length;
-    const clPoles = polyRoots(denGe);
-    const maxPole = Math.max(...clPoles.map(p => Math.hypot(p.re, p.im)), 1);
+    const ss = tf2ssMatlab(numGe, denGe), A = ss.A, B = ss.B, C = ss.C[0], D = ss.D[0][0], n = A.length;
+    const clPoles = polyRoots(denGe), maxPole = Math.max(...clPoles.map(p => Math.hypot(p.re, p.im)), 1);
     const isStable = clPoles.every(p => p.re < -1e-7);
-
     let dt = Math.min(tstop / 3000, 0.05 / maxPole);
-    const steps = Math.min(120000, Math.max(2000, Math.ceil(tstop / dt)));
-    dt = tstop / steps;
-
+    const steps = Math.min(120000, Math.max(2000, Math.ceil(tstop / dt))); dt = tstop / steps;
     let x = new Array(n).fill(0);
-    const deriv = (st) => {
-      const dx = new Array(n).fill(0);
-      for (let i = 0; i < n; i++) {
-        let s = B[i][0]; // unit step u=1
-        for (let j = 0; j < n; j++) s += A[i][j] * st[j];
-        dx[i] = s;
-      }
-      return dx;
-    };
-    const outY = (st) => {
-      let y = D;
-      for (let i = 0; i < n; i++) y += C[i] * st[i];
-      return y;
-    };
-
-    let Ik = 0, IITAE = 0;
-    let prevT = 0, prevE = outY(x);
-    const plotPts = [{ t: 0, e: prevE }];
-    const stride = Math.max(1, Math.floor(steps / 250));
-
+    const deriv = st => st.map((_, i) => { let s = B[i][0]; for (let j = 0; j < n; j++) s += A[i][j] * st[j]; return s; });
+    const outY = st => { let y = D; for (let i = 0; i < n; i++) y += C[i] * st[i]; return y; };
+    let Ik = 0, IITAE = 0, prevT = 0, prevE = outY(x);
+    const plotPts = [{ t: 0, e: prevE }], stride = Math.max(1, Math.floor(steps / 250));
     for (let k = 1; k <= steps; k++) {
-      const k1 = deriv(x);
-      const x2 = x.map((v, i) => v + 0.5 * dt * k1[i]);
-      const k2 = deriv(x2);
-      const x3 = x.map((v, i) => v + 0.5 * dt * k2[i]);
-      const k3 = deriv(x3);
-      const x4 = x.map((v, i) => v + dt * k3[i]);
-      const k4 = deriv(x4);
+      const k1 = deriv(x), k2 = deriv(x.map((v,i)=>v+0.5*dt*k1[i])), k3 = deriv(x.map((v,i)=>v+0.5*dt*k2[i])), k4 = deriv(x.map((v,i)=>v+dt*k3[i]));
       x = x.map((v, i) => v + (dt / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
-
-      const t = k * dt;
-      const e = outY(x);
+      const t = k * dt, e = outY(x);
       Ik += 0.5 * (prevE * prevE + e * e) * dt;
       IITAE += 0.5 * (prevT * Math.abs(prevE) + t * Math.abs(e)) * dt;
       if (k % stride === 0 || k === steps) plotPts.push({ t, e });
       prevT = t; prevE = e;
     }
 
-    // SVG plot of e(t)
-    const W = 520, H = 165, padL = 42, padR = 14, padT = 14, padB = 26;
-    const minE = Math.min(0, ...plotPts.map(p => p.e));
-    const maxE = Math.max(0.2, ...plotPts.map(p => p.e));
-    const spanE = (maxE - minE) || 1;
-    const sx = t => padL + (t / tstop) * (W - padL - padR);
-    const sy = e => padT + (1 - (e - minE) / spanE) * (H - padT - padB);
+    const W = 520, H = 165, pL = 42, pR = 14, pT = 14, pB = 26;
+    const minE = Math.min(0, ...plotPts.map(p => p.e)), maxE = Math.max(0.2, ...plotPts.map(p => p.e)), sp = (maxE - minE) || 1;
+    const sx = t => pL + (t / tstop) * (W - pL - pR), sy = e => pT + (1 - (e - minE) / sp) * (H - pT - pB);
     const pathD = plotPts.map((p, i) => `${i===0?'M':'L'}${sx(p.t).toFixed(1)},${sy(p.e).toFixed(1)}`).join(" ");
-    const zeroY = sy(0);
-
     const svgPlot = `<svg viewBox="0 0 ${W} ${H}" width="${W}">
-      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="#334155" stroke-width="1.2"/>
-      <line x1="${padL}" y1="${zeroY}" x2="${W-padR}" y2="${zeroY}" stroke="#94a3b8" stroke-dasharray="3,2"/>
-      <line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#334155" stroke-width="1.2"/>
+      <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${H-pB}" stroke="#334155" stroke-width="1.2"/>
+      <line x1="${pL}" y1="${sy(0)}" x2="${W-pR}" y2="${sy(0)}" stroke="#94a3b8" stroke-dasharray="3,2"/>
+      <line x1="${pL}" y1="${H-pB}" x2="${W-pR}" y2="${H-pB}" stroke="#334155" stroke-width="1.2"/>
       <path d="${pathD}" fill="none" stroke="#1d4ed8" stroke-width="2"/>
-      <text x="${padL-5}" y="${padT+8}" text-anchor="end" font-size="9" fill="#475569">${fmt(maxE,2)}</text>
-      <text x="${padL-5}" y="${zeroY+3}" text-anchor="end" font-size="9" fill="#475569">0</text>
-      <text x="${padL-5}" y="${H-padB}" text-anchor="end" font-size="9" fill="#475569">${fmt(minE,2)}</text>
-      <text x="${W-padR}" y="${H-8}" text-anchor="end" font-size="9.5" fill="#334155">t = ${tstop} s (koncová odchylka e(T) = ${fmt(prevE, 5)})</text>
+      <text x="${pL-5}" y="${pT+8}" text-anchor="end" font-size="9" fill="#475569">${fmt(maxE,2)}</text>
+      <text x="${pL-5}" y="${sy(0)+3}" text-anchor="end" font-size="9" fill="#475569">0</text>
+      <text x="${pL-5}" y="${H-pB}" text-anchor="end" font-size="9" fill="#475569">${fmt(minE,2)}</text>
+      <text x="${W-pR}" y="${H-8}" text-anchor="end" font-size="9.5" fill="#334155">t = ${tstop} s (koncová odchylka e(T) = ${fmt(prevE, 5)})</text>
     </svg>`;
 
+    const warnSettle = isStable && Math.abs(prevE) > 0.01 ? `<div class="result-box amber"><b>Pozor:</b> Koncová odchylka e(${tstop}) = ${fmt(prevE,4)} ještě neklesla k nule – zkus zvětšit T_stop!</div>` : "";
     const matlab = `%% Kvalita regulace: Ik, ITAE + Amplitudova a fazova bezpecnost
 clear; clc;
 s = tf('s');
-cit = [${numG.map(v=>fmt(v,6)).join(' ')}];
-jmen = [${denG.map(v=>fmt(v,6)).join(' ')}];
-G = tf(cit, jmen);
+G = tf([${numG.map(v=>fmt(v,6)).join(' ')}], [${denG.map(v=>fmt(v,6)).join(' ')}]);
 Gr = pid(${Kp}, ${Ki}, ${Kd});
 Go = series(G, Gr);
 [Gm, Pm, Wfaze, Wrezu] = margin(Go)
@@ -1654,48 +1069,38 @@ figure; step(Ge, ${tstop});
 Ik = trapz(t, e.^2)
 IITAE = trapz(t, t .* abs(e))`;
 
-    out.innerHTML = `
-      <div class="card">
-        <h2>Výsledky: Integrální kritéria &amp; Bezpečnosti</h2>
-        ${!isStable ? `<div class="result-box red"><b>POZOR: Uzavřená smyčka je NESTABILNÍ!</b> (Obsahuje póly s Re(p) ≥ 0)</div>` : ""}
-        <div class="kpi-grid">
-          <div class="kpi"><div class="k-lbl">Amplitudová bezp. Gₘ</div><div class="k-val">${fmt(Gm, 4)}</div><div class="hint">${isFinite(Gm)?fmt(20*Math.log10(Gm),2)+' dB':''}</div></div>
-          <div class="kpi"><div class="k-lbl">Fázová bezp. Pₘ</div><div class="k-val">${fmt(Pm, 4)}°</div></div>
-          <div class="kpi"><div class="k-lbl">ω_F (Wfaze / Wcg)</div><div class="k-val">${fmt(wF, 4)} rad/s</div></div>
-          <div class="kpi"><div class="k-lbl">ω_Ř (Wrezu / Wcp)</div><div class="k-val">${fmt(wR, 4)} rad/s</div></div>
-          <div class="kpi" style="border-color:#059669; background:#ecfdf5"><div class="k-lbl">Kvadratické Iₖ</div><div class="k-val" style="color:#065f46">${fmt(Ik, 4)}</div></div>
-          <div class="kpi" style="border-color:#7c3aed; background:#f5f3ff"><div class="k-lbl">ITAE</div><div class="k-val" style="color:#5b21b6">${fmt(IITAE, 4)}</div></div>
-        </div>
-        <h3>Průběh regulační odchylky e(t) na jednotkový skok:</h3>
-        <div class="svg-box">${svgPlot}</div>
-        <h3>Hotový MATLAB kód <button class="btn-copy" onclick="copyText('qual-matlab', this)">Kopírovat</button></h3>
-        <pre class="code-out" id="qual-matlab">${matlab}</pre>
-      </div>`;
-  } catch (e) {
-    out.innerHTML = `<div class="err">Chyba výpočtu: ${e.message}</div>`;
-  }
+    out.innerHTML = `<div class="card">
+      <h2>Výsledky: Integrální kritéria &amp; Bezpečnosti</h2>
+      ${!isStable ? `<div class="result-box red"><b>POZOR: Uzavřená smyčka je NESTABILNÍ!</b></div>` : ""}
+      ${warnSettle}
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-lbl">Amplitudová bezp. Gₘ</div><div class="k-val">${fmt(Gm, 4)}</div><div class="hint">${isFinite(Gm)?fmt(20*Math.log10(Gm),2)+' dB':''}</div></div>
+        <div class="kpi"><div class="k-lbl">Fázová bezp. Pₘ</div><div class="k-val">${fmt(Pm, 4)}°</div></div>
+        <div class="kpi"><div class="k-lbl">ω_F (Wfaze / Wcg)</div><div class="k-val">${fmt(wF, 4)} rad/s</div></div>
+        <div class="kpi"><div class="k-lbl">ω_Ř (Wrezu / Wcp)</div><div class="k-val">${fmt(wR, 4)} rad/s</div></div>
+        <div class="kpi" style="border-color:#059669; background:#ecfdf5"><div class="k-lbl">Kvadratické Iₖ</div><div class="k-val" style="color:#065f46">${fmt(Ik, 4)}</div></div>
+        <div class="kpi" style="border-color:#7c3aed; background:#f5f3ff"><div class="k-lbl">ITAE</div><div class="k-val" style="color:#5b21b6">${fmt(IITAE, 4)}</div></div>
+      </div>
+      <h3>Průběh regulační odchylky e(t):</h3>
+      <div class="svg-box">${svgPlot}</div>
+      <h3>Hotový MATLAB kód <button class="btn-copy" onclick="copyText('qual-matlab', this)">Kopírovat</button></h3>
+      <pre class="code-out" id="qual-matlab">${matlab}</pre>
+    </div>`;
+  } catch (e) { out.innerHTML = `<div class="err">Chyba výpočtu: ${e.message}</div>`; }
 }
 
-// ==================== TAB 5: STATE EQUATION ====================
+// ==================== SOLVER 3: STATE EQUATION ====================
 function presetEq(n) {
   if (n === 1) {
-    document.getElementById("eq-A").value = "-2 -1; 2 -0.5";
-    document.getElementById("eq-B").value = "1; 1";
-    document.getElementById("eq-x0").value = "3; 1";
-    document.getElementById("eq-u").value = 3;
-    document.getElementById("eq-T").value = 6;
+    document.getElementById("eq-A").value = "-2 -1; 2 -0.5"; document.getElementById("eq-B").value = "1; 1";
+    document.getElementById("eq-x0").value = "3; 1"; document.getElementById("eq-u").value = 3; document.getElementById("eq-T").value = 6;
   } else {
-    document.getElementById("eq-A").value = "-1 0; 1 -3";
-    document.getElementById("eq-B").value = "1; 0";
-    document.getElementById("eq-x0").value = "2; 1";
-    document.getElementById("eq-u").value = 2;
-    document.getElementById("eq-T").value = 5;
+    document.getElementById("eq-A").value = "-1 0; 1 -3"; document.getElementById("eq-B").value = "1; 0";
+    document.getElementById("eq-x0").value = "2; 1"; document.getElementById("eq-u").value = 2; document.getElementById("eq-T").value = 5;
   }
   solveEq();
 }
-function parseMat(str) {
-  return str.trim().replace(/,/g, ".").split(";").map(r => r.trim().split(/\s+/).map(Number));
-}
+function parseMat(str) { return str.trim().replace(/,/g, ".").split(";").map(r => r.trim().split(/\s+/).map(Number)); }
 function solveEq() {
   const out = document.getElementById("eq-output");
   try {
@@ -1705,195 +1110,578 @@ function solveEq() {
     const uVal = parseFloat(document.getElementById("eq-u").value) || 0;
     const T = parseFloat(document.getElementById("eq-T").value) || 6;
     const n = A.length;
-    if (A.some(r => r.length !== n) || x0.length !== n || B.length !== n)
-      throw new Error("Rozměry A (n×n), B (n×1) a x(0) (n×1) nesouhlasí.");
+    if (A.some(r => r.length !== n) || x0.length !== n || B.length !== n) throw new Error("Rozměry A (n×n), B (n×1) a x(0) (n×1) nesouhlasí.");
 
-    // Analytical 2x2 closed-form (s-domain & t-domain)
     let analyticHTML = "";
     if (n === 2) {
-      const a11 = A[0][0], a12 = A[0][1], a21 = A[1][0], a22 = A[1][1];
-      const b1 = B[0][0], b2 = B[1][0];
-      // det(sI-A) = s^2 - tr*s + det
-      const tr = a11 + a22;
-      const det = a11 * a22 - a12 * a21;
-      const den = [1, -tr, det];
-      // adj(sI-A) = [[s - a22, a12], [a21, s - a11]]
-      // Xh(s) = adj * x0 / den
-      const xh1Num = [x0[0], -a22 * x0[0] + a12 * x0[1]];
-      const xh2Num = [x0[1], a21 * x0[0] - a11 * x0[1]];
-
-      // Steady state for step uVal: x_inf = -A^-1 * B * uVal
-      let xInf = [0, 0];
-      if (Math.abs(det) > 1e-10) {
-        xInf = solveLinear(A, [-b1 * uVal, -b2 * uVal]);
-      }
-      // Since x_u(t) = x_inf + Phi(t)*(x0 - x_inf), full solution is trivial from homogeneous with x0_eff = x0 - xInf!
-      const fmtTime2x2 = (numP, steady) => {
-        const p1 = numP[0], p0 = numP[1]; // (p1*s + p0) / (s^2 - tr*s + det)
-        const disc = tr * tr - 4 * det;
+      const a11 = A[0][0], a12 = A[0][1], a21 = A[1][0], a22 = A[1][1], b1 = B[0][0], b2 = B[1][0];
+      const tr = a11 + a22, det = a11 * a22 - a12 * a21, den = [1, -tr, det];
+      const xh1Num = [x0[0], -a22 * x0[0] + a12 * x0[1]], xh2Num = [x0[1], a21 * x0[0] - a11 * x0[1]];
+      const xInf = Math.abs(det) > 1e-10 ? solveLinear(A, [-b1 * uVal, -b2 * uVal]) : [0, 0];
+      const fmtT = (numP, steady) => {
+        const p1 = numP[0], p0 = numP[1], disc = tr * tr - 4 * det;
         const stStr = Math.abs(steady) > 1e-9 ? `${fmt(steady, 4)} + ` : "";
         if (disc < -1e-9) {
-          const alpha = tr / 2;
-          const beta = Math.sqrt(-disc) / 2;
-          const Ccos = p1;
-          const Csin = (p0 + p1 * alpha) / beta;
+          const alpha = tr / 2, beta = Math.sqrt(-disc) / 2, Ccos = p1, Csin = (p0 + p1 * alpha) / beta;
           return `${stStr}exp(${fmt(alpha, 4)}·t)·(${fmt(Ccos, 4)}·cos(${fmt(beta, 4)}·t)${fmtSigned(Csin, 4)}·sin(${fmt(beta, 4)}·t))`;
         } else if (disc > 1e-9) {
-          const r1 = (tr + Math.sqrt(disc)) / 2;
-          const r2 = (tr - Math.sqrt(disc)) / 2;
-          const c1 = (p1 * r1 + p0) / (r1 - r2);
-          const c2 = (p1 * r2 + p0) / (r2 - r1);
-          return `${stStr}${fmt(c1, 4)}·exp(${fmt(r1, 4)}·t)${fmtSigned(c2, 4)}·exp(${fmt(r2, 4)}·t)`;
-        } else {
-          const r0 = tr / 2;
-          const c1 = p1;
-          const c2 = p0 + p1 * r0;
-          return `${stStr}(${fmt(c1, 4)}${fmtSigned(c2, 4)}·t)·exp(${fmt(r0, 4)}·t)`;
+          const r1 = (tr + Math.sqrt(disc)) / 2, r2 = (tr - Math.sqrt(disc)) / 2;
+          return `${stStr}${fmt((p1*r1+p0)/(r1-r2), 4)}·exp(${fmt(r1, 4)}·t)${fmtSigned((p1*r2+p0)/(r2-r1), 4)}·exp(${fmt(r2, 4)}·t)`;
         }
+        const r0 = tr / 2;
+        return `${stStr}(${fmt(p1, 4)}${fmtSigned(p0+p1*r0, 4)}·t)·exp(${fmt(r0, 4)}·t)`;
       };
-
-      const x0eff = [x0[0] - xInf[0], x0[1] - xInf[1]];
-      const xu1EffNum = [x0eff[0], -a22 * x0eff[0] + a12 * x0eff[1]];
-      const xu2EffNum = [x0eff[1], a21 * x0eff[0] - a11 * x0eff[1]];
-
+      const x0e = [x0[0] - xInf[0], x0[1] - xInf[1]];
       analyticHTML = `
         <div class="result-box purple">
-          <div style="font-size:0.82rem; font-weight:800; color:#5b21b6">1) Neúplné (homogenní) řešení (u = 0):</div>
-          <div style="font-family:Consolas,monospace; font-size:0.84rem; margin-top:3px">
+          <div style="font-size:0.81rem; font-weight:800; color:#5b21b6">1) Neúplné (homogenní) řešení (u = 0):</div>
+          <div style="font-family:Consolas,monospace; font-size:0.83rem; margin-top:3px">
             X_h1(s) = (${polyToStr(xh1Num)}) / (${polyToStr(den)})<br>
             X_h2(s) = (${polyToStr(xh2Num)}) / (${polyToStr(den)})<br>
-            <b>x_h1(t) = ${fmtTime2x2(xh1Num, 0)}</b><br>
-            <b>x_h2(t) = ${fmtTime2x2(xh2Num, 0)}</b>
+            <b>x_h1(t) = ${fmtT(xh1Num, 0)}</b><br>
+            <b>x_h2(t) = ${fmtT(xh2Num, 0)}</b>
           </div>
         </div>
         <div class="result-box">
-          <div style="font-size:0.82rem; font-weight:800; color:#065f46">2) Úplné řešení pro u(t) = ${uVal}·η(t):</div>
-          <div style="font-family:Consolas,monospace; font-size:0.84rem; margin-top:3px">
+          <div style="font-size:0.81rem; font-weight:800; color:#065f46">2) Úplné řešení pro u(t) = ${uVal}·η(t):</div>
+          <div style="font-family:Consolas,monospace; font-size:0.83rem; margin-top:3px">
             Ustálené hodnoty: x₁(∞) = <b>${fmt(xInf[0], 4)}</b>, x₂(∞) = <b>${fmt(xInf[1], 4)}</b><br>
-            <b>x_u1(t) = ${fmtTime2x2(xu1EffNum, xInf[0])}</b><br>
-            <b>x_u2(t) = ${fmtTime2x2(xu2EffNum, xInf[1])}</b>
+            <b>x_u1(t) = ${fmtT([x0e[0], -a22*x0e[0]+a12*x0e[1]], xInf[0])}</b><br>
+            <b>x_u2(t) = ${fmtT([x0e[1], a21*x0e[0]-a11*x0e[1]], xInf[1])}</b>
           </div>
         </div>`;
     }
 
-    // RK4 numerical plot for both homogeneous & full
     const steps = 600, dt = T / steps;
-    const sim = (u) => {
-      let x = x0.slice();
-      const pts = [x.slice()];
-      const f = (st) => st.map((_, i) => {
-        let s = B[i][0] * u;
-        for (let j = 0; j < n; j++) s += A[i][j] * st[j];
-        return s;
-      });
+    const sim = u => {
+      let x = x0.slice(); const pts = [x.slice()];
+      const f = st => st.map((_, i) => { let s = B[i][0] * u; for (let j = 0; j < n; j++) s += A[i][j] * st[j]; return s; });
       for (let k = 1; k <= steps; k++) {
-        const k1 = f(x);
-        const k2 = f(x.map((v, i) => v + 0.5 * dt * k1[i]));
-        const k3 = f(x.map((v, i) => v + 0.5 * dt * k2[i]));
-        const k4 = f(x.map((v, i) => v + dt * k3[i]));
+        const k1 = f(x), k2 = f(x.map((v,i)=>v+0.5*dt*k1[i])), k3 = f(x.map((v,i)=>v+0.5*dt*k2[i])), k4 = f(x.map((v,i)=>v+dt*k3[i]));
         x = x.map((v, i) => v + (dt / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
         if (k % 3 === 0) pts.push(x.slice());
       }
       return pts;
     };
-    const ptsFull = sim(uVal);
-    const ptsHom = sim(0);
-    const allVals = [...ptsFull.flat(), ...ptsHom.flat(), 0];
-    const minY = Math.min(...allVals), maxY = Math.max(...allVals);
-    const spanY = (maxY - minY) || 1;
-    const W = 520, H = 165, pL = 38, pR = 14, pT = 14, pB = 24;
-    const sx = idx => pL + (idx / (ptsFull.length - 1)) * (W - pL - pR);
-    const sy = y => pT + (1 - (y - minY) / spanY) * (H - pT - pB);
-    const colors = ["#1d4ed8", "#059669", "#dc2626", "#7c3aed"];
-    let paths = "";
+    const ptsFull = sim(uVal), ptsHom = sim(0), allV = [...ptsFull.flat(), ...ptsHom.flat(), 0];
+    const minY = Math.min(...allV), maxY = Math.max(...allV), sp = (maxY - minY) || 1;
+    const W = 520, H = 155, pL = 38, pR = 14, pT = 14, pB = 24;
+    const sx = i => pL + (i / (ptsFull.length - 1)) * (W - pL - pR), sy = y => pT + (1 - (y - minY) / sp) * (H - pT - pB);
+    const cols = ["#1d4ed8", "#059669", "#dc2626", "#7c3aed"]; let paths = "";
     for (let j = 0; j < n; j++) {
-      const dF = ptsFull.map((pt, i) => `${i===0?'M':'L'}${sx(i).toFixed(1)},${sy(pt[j]).toFixed(1)}`).join(" ");
-      const dH = ptsHom.map((pt, i) => `${i===0?'M':'L'}${sx(i).toFixed(1)},${sy(pt[j]).toFixed(1)}`).join(" ");
-      paths += `<path d="${dF}" fill="none" stroke="${colors[j%4]}" stroke-width="2"/>`;
-      paths += `<path d="${dH}" fill="none" stroke="${colors[j%4]}" stroke-width="1.3" stroke-dasharray="4,3" opacity="0.7"/>`;
+      paths += `<path d="${ptsFull.map((pt,i)=>`${i===0?'M':'L'}${sx(i).toFixed(1)},${sy(pt[j]).toFixed(1)}`).join(" ")}" fill="none" stroke="${cols[j%4]}" stroke-width="2"/>`;
+      paths += `<path d="${ptsHom.map((pt,i)=>`${i===0?'M':'L'}${sx(i).toFixed(1)},${sy(pt[j]).toFixed(1)}`).join(" ")}" fill="none" stroke="${cols[j%4]}" stroke-width="1.3" stroke-dasharray="4,3" opacity="0.7"/>`;
     }
     const svgPlot = `<svg viewBox="0 0 ${W} ${H}" width="${W}">
       <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${H-pB}" stroke="#334155"/>
-      <line x1="${pL}" y1="${sy(0)}" x2="${W-pR}" y2="${sy(0)}" stroke="#94a3b8" stroke-dasharray="2,2"/>
-      ${paths}
+      <line x1="${pL}" y1="${sy(0)}" x2="${W-pR}" y2="${sy(0)}" stroke="#94a3b8" stroke-dasharray="2,2"/>${paths}
       <text x="${pL-4}" y="${pT+8}" text-anchor="end" font-size="9" fill="#475569">${fmt(maxY,2)}</text>
       <text x="${pL-4}" y="${H-pB}" text-anchor="end" font-size="9" fill="#475569">${fmt(minY,2)}</text>
-      <text x="${W-pR}" y="${H-6}" text-anchor="end" font-size="9" fill="#334155">Plná čára = úplné řešení, přerušovaná = homogenní (t ∈ [0, ${T} s])</text>
+      <text x="${W-pR}" y="${H-6}" text-anchor="end" font-size="9" fill="#334155">Plná = úplné, přerušovaná = homogenní (t ∈ [0, ${T} s])</text>
     </svg>`;
 
     const matlab = `%% Reseni uplne i neuplne (homogenni) stavove rovnice
 clear; clc;
-A = [${document.getElementById("eq-A").value}];
-B = [${document.getElementById("eq-B").value}];
-x0 = [${document.getElementById("eq-x0").value}];
-syms s
-I = eye(size(A));
-Fi_s = inv(s*I - A);
-Xhs = simplify(Fi_s * x0); pretty(Xhs)
-xht = ilaplace(Xhs);       pretty(xht) % neuplna (homogenni)
+A = [${document.getElementById("eq-A").value}]; B = [${document.getElementById("eq-B").value}]; x0 = [${document.getElementById("eq-x0").value}];
+syms s; Fi_s = inv(s*eye(size(A)) - A);
+Xhs = simplify(Fi_s * x0);          xht = ilaplace(Xhs); pretty(xht) % neuplna
 Us = ${uVal}/s;
-Xus = simplify(Fi_s * (x0 + B*Us)); pretty(Xus)
-xut = ilaplace(Xus);                pretty(xut) % uplna`;
+Xus = simplify(Fi_s * (x0 + B*Us)); xut = ilaplace(Xus); pretty(xut) % uplna`;
 
     const eigs = polyRoots(charPoly(A));
-    out.innerHTML = `
-      <div class="card">
-        <h2>Výsledky: Stavová rovnice</h2>
-        <div class="hint" style="margin-bottom:8px">Vlastní čísla matice A: <b>[ ${eigs.map(e => e.im===0?fmt(e.re,4):`${fmt(e.re,4)}±${fmt(Math.abs(e.im),4)}j`).join(", ")} ]</b></div>
-        ${analyticHTML}
-        <h3>Průběh stavových veličin x₁(t), x₂(t)... (plná = úplné, přerušovaná = homogenní):</h3>
-        <div class="svg-box">${svgPlot}</div>
-        <h3>Hotový MATLAB kód <button class="btn-copy" onclick="copyText('eq-matlab', this)">Kopírovat</button></h3>
-        <pre class="code-out" id="eq-matlab">${matlab}</pre>
-      </div>`;
-  } catch (e) {
-    out.innerHTML = `<div class="err">Chyba vstupu: ${e.message}</div>`;
-  }
+    out.innerHTML = `<div class="card">
+      <h2>Výsledky: Stavová rovnice</h2>
+      <div class="hint" style="margin-bottom:8px">Vlastní čísla A: <b>[ ${eigs.map(e => e.im===0?fmt(e.re,4):`${fmt(e.re,4)}±${fmt(Math.abs(e.im),4)}j`).join(", ")} ]</b></div>
+      ${analyticHTML}
+      <h3>Schéma v Simulinku k obkreslení na papír (2 b):</h3>
+      <div class="svg-box">${SVG_SIMULINK}</div>
+      <h3>Průběh stavových veličin x₁(t), x₂(t)...:</h3>
+      <div class="svg-box">${svgPlot}</div>
+      <h3>Hotový MATLAB kód <button class="btn-copy" onclick="copyText('eq-matlab', this)">Kopírovat</button></h3>
+      <pre class="code-out" id="eq-matlab">${matlab}</pre>
+    </div>`;
+  } catch (e) { out.innerHTML = `<div class="err">Chyba vstupu: ${e.message}</div>`; }
 }
 
-// ==================== TAB 6: THEORY SEARCH ====================
+// ==================== SOLVER 4: FROBENIUS & JORDAN ====================
+function presetSS(n) {
+  if (n === 1) { document.getElementById("ss-num").value = "10"; document.getElementById("ss-den").value = "s^3+8s^2+17s+10"; }
+  else if (n === 2) { document.getElementById("ss-num").value = "20"; document.getElementById("ss-den").value = "(s+3)(s+6)(s+8)"; }
+  else if (n === 3) { document.getElementById("ss-num").value = "50s+1"; document.getElementById("ss-den").value = "s^3+17s^2+80s+100"; }
+  else if (n === 5) { document.getElementById("ss-num").value = "5s+1"; document.getElementById("ss-den").value = "s^3+17s^2+80s+100"; }
+  document.getElementById("ss-which").value = "both";
+  solveSS();
+}
+function drawFrobeniusSVG(aAsc, bAsc, Dval) {
+  const n = aAsc.length, stepX = 115, startX = 115, W = Math.max(460, startX + n * stepX + 95), H = 225, midY = 112;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}">
+    <text x="10" y="${midY - 6}" font-size="12" font-weight="800" fill="#0f172a">u(t)</text>
+    <line x1="34" y1="${midY}" x2="62" y2="${midY}" stroke="#1e293b" stroke-width="1.8" marker-end="url(#luK)"/>
+    <circle cx="74" cy="${midY}" r="11" fill="#eff6ff" stroke="#1e293b" stroke-width="1.6"/>
+    <text x="74" y="${midY+4}" text-anchor="middle" font-size="13" font-weight="800">+</text>
+    <line x1="85" y1="${midY}" x2="${startX - 4}" y2="${midY}" stroke="#1e293b" stroke-width="1.8" marker-end="url(#luK)"/>
+    <text x="${(85+startX)/2}" y="${midY-8}" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">ẋ${n}</text>`;
+  const tapXs = [];
+  for (let idx = 0; idx < n; idx++) {
+    const sN = n - idx, ix = startX + idx * stepX;
+    svg += `<rect x="${ix}" y="${midY-18}" width="36" height="36" rx="5" fill="#dbeafe" stroke="#1e40af" stroke-width="1.8"/>
+            <text x="${ix+18}" y="${midY+6}" text-anchor="middle" font-size="18" font-weight="800" fill="#1e40af">∫</text>`;
+    const tapX = ix + 36 + (idx === n - 1 ? 36 : (stepX - 36) / 2);
+    tapXs.push({ x: tapX, stateNum: sN, k: sN - 1 });
+    if (idx < n - 1) {
+      svg += `<line x1="${ix+36}" y1="${midY}" x2="${startX+(idx+1)*stepX-4}" y2="${midY}" stroke="#1e293b" stroke-width="1.8" marker-end="url(#luK)"/>
+              <text x="${tapX}" y="${midY-9}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">x${sN}=ẋ${sN-1}</text>`;
+    } else {
+      svg += `<line x1="${ix+36}" y1="${midY}" x2="${tapX+10}" y2="${midY}" stroke="#1e293b" stroke-width="1.8"/>
+              <text x="${tapX}" y="${midY-9}" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">x1</text>`;
+    }
+    svg += `<circle cx="${tapX}" cy="${midY}" r="3.2" fill="#1e293b"/>`;
+  }
+  const fbY = 190; let lastFbX = 74;
+  tapXs.forEach(t => {
+    const val = -aAsc[t.k];
+    if (Math.abs(val) > 1e-10) {
+      lastFbX = Math.max(lastFbX, t.x);
+      svg += `<line x1="${t.x}" y1="${midY}" x2="${t.x}" y2="${fbY}" stroke="#dc2626" stroke-width="1.5"/>
+              <rect x="${t.x-26}" y="${midY+32}" width="52" height="22" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+              <text x="${t.x}" y="${midY+47}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">${fmt(val, 3)}</text>`;
+    }
+  });
+  svg += `<polyline points="${lastFbX},${fbY} 74,${fbY} 74,${midY+13}" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#luR)"/>`;
+  tapXs.forEach(t => {
+    if (Math.abs(-aAsc[t.k]) > 1e-10 && t.x < lastFbX)
+      svg += `<circle cx="${t.x}" cy="${fbY}" r="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/><text x="${t.x}" y="${fbY+3.5}" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">+</text>`;
+  });
+  const outY = 30, activeOut = tapXs.filter(t => Math.abs(bAsc[t.k]) > 1e-10), outSumX = tapXs[tapXs.length - 1].x + 28;
+  if (activeOut.length > 0) {
+    svg += `<line x1="${activeOut[0].x}" y1="${outY}" x2="${outSumX - 11}" y2="${outY}" stroke="#2563eb" stroke-width="1.6"/>`;
+    activeOut.forEach((t, i) => {
+      svg += `<line x1="${t.x}" y1="${midY}" x2="${t.x}" y2="${outY + (i === 0 && activeOut.length === 1 ? 0 : 8)}" stroke="#2563eb" stroke-width="1.5"/>
+              <rect x="${t.x-26}" y="${midY-58}" width="52" height="22" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+              <text x="${t.x}" y="${midY-43}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">${fmt(bAsc[t.k], 3)}</text>`;
+      if (i > 0) svg += `<circle cx="${t.x}" cy="${outY}" r="7.5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/><text x="${t.x}" y="${outY+3.5}" text-anchor="middle" font-size="10" font-weight="800" fill="#1e40af">+</text>`;
+    });
+  }
+  svg += `<line x1="${outSumX-11}" y1="${outY}" x2="${W-42}" y2="${outY}" stroke="#2563eb" stroke-width="1.8" marker-end="url(#luK)"/>
+          <text x="${W-36}" y="${outY+4}" font-size="12" font-weight="800" fill="#0f172a">y(t)</text></svg>`;
+  return svg;
+}
+function drawJordanSVG(poles, residues) {
+  const n = poles.length, rowH = 74, W = 500, H = n * rowH + 26, midY = H / 2, outSumX = 415;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}">
+    <text x="8" y="${midY+4}" font-size="12" font-weight="800" fill="#0f172a">u(t)</text>
+    <line x1="34" y1="${midY}" x2="62" y2="${midY}" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="62" y1="34" x2="62" y2="${34 + (n-1)*rowH}" stroke="#1e293b" stroke-width="1.8"/>`;
+  for (let i = 0; i < n; i++) {
+    const y = 34 + i * rowH;
+    svg += `<line x1="62" y1="${y}" x2="96" y2="${y}" stroke="#1e293b" stroke-width="1.6" marker-end="url(#luK)"/>
+            <circle cx="107" cy="${y}" r="9.5" fill="#ecfdf5" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="107" y="${y+4}" text-anchor="middle" font-size="11" font-weight="800">+</text>
+            <line x1="116.5" y1="${y}" x2="156" y2="${y}" stroke="#1e293b" stroke-width="1.6" marker-end="url(#luK)"/>
+            <text x="136" y="${y-7}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">ẋ${i+1}</text>
+            <rect x="158" y="${y-16}" width="32" height="32" rx="5" fill="#d1fae5" stroke="#065f46" stroke-width="1.7"/>
+            <text x="174" y="${y+5}" text-anchor="middle" font-size="16" font-weight="800" fill="#065f46">∫</text>
+            <line x1="190" y1="${y}" x2="278" y2="${y}" stroke="#1e293b" stroke-width="1.6" marker-end="url(#luK)"/>
+            <text x="225" y="${y-7}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">x${i+1}</text>
+            <circle cx="242" cy="${y}" r="3" fill="#1e293b"/>
+            <polyline points="242,${y} 242,${y+30} 198,${y+30}" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+            <rect x="148" y="${y+20}" width="50" height="20" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+            <text x="173" y="${y+34}" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">${fmt(poles[i], 3)}</text>
+            <polyline points="148,${y+30} 107,${y+30} 107,${y+12}" fill="none" stroke="#dc2626" stroke-width="1.4" marker-end="url(#luR)"/>
+            <rect x="280" y="${y-12}" width="66" height="24" rx="4" fill="${residues[i]<0?'#fef2f2':'#eff6ff'}" stroke="${residues[i]<0?'#dc2626':'#2563eb'}" stroke-width="1.4"/>
+            <text x="313" y="${y+4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${residues[i]<0?'#991b1b':'#1e40af'}">${fmt(residues[i], 4)}</text>`;
+    svg += Math.abs(y - midY) < 2
+      ? `<line x1="346" y1="${y}" x2="${outSumX-13}" y2="${y}" stroke="#2563eb" stroke-width="1.6" marker-end="url(#luK)"/>`
+      : `<polyline points="346,${y} ${outSumX},${y} ${outSumX},${y < midY ? midY - 12 : midY + 12}" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#luK)"/>`;
+  }
+  svg += `<circle cx="${outSumX}" cy="${midY}" r="11" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7"/>
+          <text x="${outSumX}" y="${midY+4}" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">+</text>
+          <line x1="${outSumX+11}" y1="${midY}" x2="${W-44}" y2="${midY}" stroke="#2563eb" stroke-width="1.8" marker-end="url(#luK)"/>
+          <text x="${W-38}" y="${midY+4}" font-size="12" font-weight="800" fill="#0f172a">y(t)</text></svg>`;
+  return svg;
+}
+function solveSS() {
+  const out = document.getElementById("ss-output");
+  try {
+    const numRaw = parsePoly(document.getElementById("ss-num").value);
+    const denRaw = parsePoly(document.getElementById("ss-den").value);
+    const which = document.getElementById("ss-which").value, n = denRaw.length - 1;
+    if (n < 1) throw new Error("Jmenovatel musí mít alespoň 1. stupeň.");
+    const lead = denRaw[0], den = denRaw.map(v => v / lead), num = numRaw.map(v => v / lead);
+    const { q, r } = polyDiv(num, den), Dval = q.length === 1 ? q[0] : 0;
+    const aAsc = den.slice(1).reverse(), bPad = new Array(n).fill(0);
+    for (let i = 0; i < r.length; i++) bPad[n - r.length + i] = r[i];
+    const bAsc = bPad.slice().reverse();
+    const FROA = Array.from({ length: n }, () => new Array(n).fill(0));
+    for (let i = 0; i < n - 1; i++) FROA[i][i + 1] = 1;
+    for (let j = 0; j < n; j++) FROA[n - 1][j] = -aAsc[j];
+    const FROB = Array.from({ length: n }, (_, i) => [i === n - 1 ? 1 : 0]), FROC = [bAsc.slice()], FROD = [[Dval]];
+
+    let html = "";
+    if (which === "both" || which === "frob") {
+      const mFrob = `[A, B, C, D] = tf2ss([${numRaw.map(v=>fmt(v,6)).join(' ')}], [${denRaw.map(v=>fmt(v,6)).join(' ')}]);\nFROA = rot90(A,2); FROB = flipud(B); FROC = fliplr(C); FROD = D;`;
+      html += `<div class="card"><h2>A) Frobeniův kanonický tvar (přímé programování)</h2>
+        <div class="mat-row">${renderMatrixHTML("A", FROA)}${renderMatrixHTML("B", FROB)}${renderMatrixHTML("C", FROC)}${renderMatrixHTML("D", FROD)}</div>
+        <h3>Vnitřní stavové schéma k obkreslení na papír:</h3>
+        <div class="svg-box">${drawFrobeniusSVG(aAsc, bAsc, Dval)}</div>
+        <h3>MATLAB kód <button class="btn-copy" onclick="copyText('ss-mfrob', this)">Kopírovat</button></h3>
+        <pre class="code-out" id="ss-mfrob">${mFrob}</pre></div>`;
+    }
+    if (which === "both" || which === "jord") {
+      const roots = polyRoots(den), hasComplex = roots.some(rt => Math.abs(rt.im) > 1e-5);
+      let hasRep = false; for (let i = 0; i < roots.length - 1; i++) if (Math.hypot(roots[i].re-roots[i+1].re, roots[i].im-roots[i+1].im) < 1e-4) hasRep = true;
+      if (hasComplex || hasRep) {
+        html += `<div class="card"><h2>B) Jordanův tvar</h2><div class="result-box amber">Póly jsou komplexní nebo násobné: [${roots.map(rt=>rt.im===0?fmt(rt.re,4):`${fmt(rt.re,4)}±${fmt(Math.abs(rt.im),4)}j`).join(", ")}].</div></div>`;
+      } else {
+        const dDen = polyDeriv(den), pList = roots.map(rt => rt.re), RList = pList.map(p => polyEval(r, p) / polyEval(dDen, p));
+        const JORA = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => i === j ? pList[i] : 0));
+        const mJord = `[R, P, K] = residue([${numRaw.map(v=>fmt(v,6)).join(' ')}], [${denRaw.map(v=>fmt(v,6)).join(' ')}]);\nJORA = diag(P); JORB = ones(length(P),1); JORC = R';\nif isempty(K), JORD = 0; else, JORD = K; end`;
+        html += `<div class="card"><h2>B) Jordanův kanonický tvar (paralelní programování)</h2>
+          <div class="result-box"><b>Parciální zlomky:</b> ${pList.map((p,i)=>`(${fmt(RList[i],4)}) / (s ${p>=0?'-':'+'} ${fmt(Math.abs(p),4)})`).join("  +  ")}</div>
+          <div class="mat-row">${renderMatrixHTML("A", JORA)}${renderMatrixHTML("B", Array.from({length:n},()=>[1]))}${renderMatrixHTML("C", [RList])}${renderMatrixHTML("D", [[Dval]])}</div>
+          <h3>Vnitřní stavové schéma (paralelní větve):</h3>
+          <div class="svg-box">${drawJordanSVG(pList, RList)}</div>
+          <h3>MATLAB kód <button class="btn-copy" onclick="copyText('ss-mjord', this)">Kopírovat</button></h3>
+          <pre class="code-out" id="ss-mjord">${mJord}</pre></div>`;
+      }
+    }
+    out.innerHTML = html;
+  } catch (e) { out.innerHTML = `<div class="err">Chyba vstupu: ${e.message}</div>`; }
+}
+
+// ==================== SOLVER 5: PID -> PSD ====================
+function togglePidMode() {
+  const m = document.getElementById("pid-mode").value;
+  document.getElementById("pid-par-inputs").style.display = m === "par" ? "grid" : "none";
+  document.getElementById("pid-ser-inputs").style.display = m === "ser" ? "grid" : "none";
+}
+function presetPID(n) {
+  document.getElementById("pid-mode").value = "par"; togglePidMode();
+  document.getElementById("pid-div").value = 10; document.getElementById("pid-ts-override").value = "";
+  const cfg = {
+    1: ["10","(s+5)(s+2)(s+1)",1,2,5], 2: ["10","(5s+1)(2s+1)(s+1)",5,2,1],
+    3: ["10","(s+5)(s+2)(s+1)",5,2,1], 4: ["10","(5s+1)(2s+1)(s+1)",1,2,5]
+  }[n];
+  document.getElementById("pid-num").value = cfg[0]; document.getElementById("pid-den").value = cfg[1];
+  document.getElementById("pid-kp").value = cfg[2]; document.getElementById("pid-ki").value = cfg[3]; document.getElementById("pid-kd").value = cfg[4];
+  solvePID();
+}
+function solvePID() {
+  const out = document.getElementById("pid-output");
+  try {
+    const num = parsePoly(document.getElementById("pid-num").value);
+    const den = parsePoly(document.getElementById("pid-den").value);
+    const roots = polyRoots(den), taus = roots.map(r => 1 / Math.hypot(r.re, r.im)).filter(isFinite);
+    const tauMin = Math.min(...taus), div = parseFloat(document.getElementById("pid-div").value) || 10;
+    const ov = document.getElementById("pid-ts-override").value.trim().replace(",", ".");
+    const Ts = ov ? parseFloat(ov) : tauMin / div;
+    let Kp, Ki, Kd, Ti, Td;
+    if (document.getElementById("pid-mode").value === "par") {
+      Kp = parseFloat(document.getElementById("pid-kp").value); Ki = parseFloat(document.getElementById("pid-ki").value); Kd = parseFloat(document.getElementById("pid-kd").value);
+      Ti = Ki !== 0 ? Kp / Ki : Infinity; Td = Kp !== 0 ? Kd / Kp : 0;
+    } else {
+      Kp = parseFloat(document.getElementById("pid-skp").value); Ti = parseFloat(document.getElementById("pid-sti").value); Td = parseFloat(document.getElementById("pid-std").value);
+      Ki = Ti !== 0 ? Kp / Ti : 0; Kd = Kp * Td;
+    }
+    const q0 = Kp * (1 + (isFinite(Ti) ? Ts / Ti : 0) + Td / Ts), q1 = -Kp * (1 + 2 * Td / Ts), q2 = Kp * (Td / Ts);
+    const eqPretty = `u[k] = u[k - 1]${fmtSigned(q0, 4)} e[k]${fmtSigned(q1, 4)} e[k - 1]${fmtSigned(q2, 4)} e[k - 2]`;
+    const matlab = `%% Diskretizace PID -> PSD (ZOBD)\njmen = [${den.map(v=>fmt(v,6)).join(' ')}];\ntau = 1 ./ abs(roots(jmen)); Ts = min(tau)/${div}\nKp=${Kp}; Ki=${Ki}; Kd=${Kd}; Ti=Kp/Ki; Td=Kd/Kp;\nq0 = Kp*(1 + Ts/Ti + Td/Ts)\nq1 = -Kp*(1 + 2*Td/Ts)\nq2 = Kp*(Td/Ts)`;
+    out.innerHTML = `<div class="card"><h2>Výsledky pro Moodle (PID → PSD)</h2>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-lbl">Perioda T_s</div><div class="k-val">${fmt(Ts, 6)} s</div></div>
+        <div class="kpi"><div class="k-lbl">q₀</div><div class="k-val">${fmt(q0, 4)}</div></div>
+        <div class="kpi"><div class="k-lbl">q₁</div><div class="k-val">${fmt(q1, 4)}</div></div>
+        <div class="kpi"><div class="k-lbl">q₂</div><div class="k-val">${fmt(q2, 4)}</div></div>
+      </div>
+      <div class="result-box"><div style="font-size:0.8rem; font-weight:700; color:#065f46">Diferenční rovnice akčního zásahu:</div><div class="big-val">${eqPretty}</div></div>
+      <div class="result-box blue">τ = [${taus.map(t=>fmt(t,4)).join(", ")}] s (min = ${fmt(tauMin,4)} s) | T_I = ${fmt(Ti,4)}, T_D = ${fmt(Td,4)} | Kontrola: q₀+q₁+q₂ = ${fmt(q0+q1+q2,5)} = K_i·T_s ✔</div>
+      <h3>MATLAB kód <button class="btn-copy" onclick="copyText('pid-matlab', this)">Kopírovat</button></h3>
+      <pre class="code-out" id="pid-matlab">${matlab}</pre></div>`;
+  } catch (e) { out.innerHTML = `<div class="err">Chyba vstupu: ${e.message}</div>`; }
+}
+
+// ==================== MOODLE EXAM QUIZ (42 QUESTIONS) ====================
+const Q_SVGS = {
+  nyq_stab: `<svg viewBox="0 0 180 105" width="175"><line x1="12" y1="52" x2="168" y2="52" stroke="#334155"/><line x1="88" y1="10" x2="88" y2="96" stroke="#334155"/><line x1="36" y1="47" x2="36" y2="57" stroke="#dc2626" stroke-width="2"/><text x="27" y="68" font-size="11" font-weight="700">-1</text><text x="155" y="64" font-size="10">Re</text><text x="93" y="18" font-size="10">Im</text><path d="M148,52 C142,96 54,94 52,52 C52,24 84,22 88,52" fill="none" stroke="#0f172a" stroke-width="2.2"/></svg>`,
+  nyq_mez: `<svg viewBox="0 0 180 105" width="175"><line x1="12" y1="52" x2="168" y2="52" stroke="#334155"/><line x1="88" y1="10" x2="88" y2="96" stroke="#334155"/><line x1="46" y1="47" x2="46" y2="57" stroke="#dc2626" stroke-width="2"/><text x="30" y="68" font-size="11" font-weight="700">-1</text><text x="155" y="64" font-size="10">Re</text><text x="93" y="18" font-size="10">Im</text><path d="M148,52 C142,96 46,94 46,52 C46,24 84,22 88,52" fill="none" stroke="#0f172a" stroke-width="2.2"/></svg>`,
+  nyq_nestab: `<svg viewBox="0 0 180 105" width="175"><line x1="12" y1="52" x2="168" y2="52" stroke="#334155"/><line x1="88" y1="10" x2="88" y2="96" stroke="#334155"/><line x1="56" y1="47" x2="56" y2="57" stroke="#dc2626" stroke-width="2"/><text x="51" y="68" font-size="11" font-weight="700">-1</text><text x="155" y="64" font-size="10">Re</text><text x="93" y="18" font-size="10">Im</text><path d="M148,52 C142,96 26,94 26,52 C26,18 84,18 88,52" fill="none" stroke="#0f172a" stroke-width="2.2"/></svg>`,
+  nl_treni: `<svg viewBox="0 0 130 90" width="125"><line x1="10" y1="45" x2="120" y2="45" stroke="#475569"/><line x1="65" y1="6" x2="65" y2="84" stroke="#475569"/><path d="M16,69 L54,69 Q65,69 65,80 L65,10 Q65,21 76,21 L114,21" fill="none" stroke="#0f172a" stroke-width="2.4"/><text x="112" y="56" font-size="10">u</text><text x="53" y="15" font-size="10">y</text></svg>`,
+  nl_sat: `<svg viewBox="0 0 130 90" width="125"><line x1="10" y1="45" x2="120" y2="45" stroke="#475569"/><line x1="65" y1="6" x2="65" y2="84" stroke="#475569"/><polyline points="16,74 42,74 88,16 114,16" fill="none" stroke="#0f172a" stroke-width="2.4"/><text x="112" y="56" font-size="10">u</text><text x="53" y="15" font-size="10">y</text></svg>`,
+  nl_hyst: `<svg viewBox="0 0 130 90" width="125"><line x1="10" y1="45" x2="120" y2="45" stroke="#475569"/><line x1="65" y1="6" x2="65" y2="84" stroke="#475569"/><polygon points="22,74 62,74 108,16 68,16" fill="none" stroke="#0f172a" stroke-width="2.4"/><text x="112" y="56" font-size="10">u</text><text x="53" y="15" font-size="10">y</text></svg>`,
+  nl_rele: `<svg viewBox="0 0 130 90" width="125"><line x1="10" y1="45" x2="120" y2="45" stroke="#475569"/><line x1="65" y1="6" x2="65" y2="84" stroke="#475569"/><polyline points="16,72 86,72 86,18 114,18" fill="none" stroke="#0f172a" stroke-width="2.2"/><polyline points="114,18 44,18 44,72 16,72" fill="none" stroke="#0f172a" stroke-width="2.2"/><text x="112" y="56" font-size="10">u</text><text x="53" y="15" font-size="10">y</text></svg>`,
+  bode_rpd: `<svg viewBox="0 0 210 86" width="205"><line x1="14" y1="54" x2="198" y2="54" stroke="#64748b"/><line x1="14" y1="78" x2="14" y2="8" stroke="#0f172a"/><polyline points="18,40 62,40 138,14 190,14" fill="none" stroke="#1d4ed8" stroke-width="2"/><text x="95" y="21" font-size="8.5" fill="#1d4ed8" font-weight="700">+20 dB/dek</text><line x1="62" y1="40" x2="62" y2="58" stroke="#dc2626" stroke-dasharray="2,2"/><line x1="138" y1="14" x2="138" y2="58" stroke="#dc2626" stroke-dasharray="2,2"/><text x="62" y="67" text-anchor="middle" font-size="8.5" fill="#dc2626">1/Td</text><text x="138" y="67" text-anchor="middle" font-size="8.5" fill="#dc2626">1/ε</text><path d="M18,56 Q100,78 190,56" fill="none" stroke="#1d4ed8" stroke-dasharray="3,2" stroke-width="1.5"/></svg>`,
+  bode_rpid: `<svg viewBox="0 0 210 86" width="205"><line x1="14" y1="52" x2="198" y2="52" stroke="#64748b"/><line x1="14" y1="78" x2="14" y2="8" stroke="#0f172a"/><polyline points="18,14 66,38 112,38 160,14 192,14" fill="none" stroke="#1d4ed8" stroke-width="2"/><text x="42" y="20" font-size="8" fill="#1d4ed8" font-weight="700">-20</text><text x="136" y="20" font-size="8" fill="#1d4ed8" font-weight="700">+20</text><text x="66" y="63" text-anchor="middle" font-size="8" fill="#dc2626">1/T₁</text><text x="112" y="63" text-anchor="middle" font-size="8" fill="#dc2626">1/T₂</text><text x="160" y="63" text-anchor="middle" font-size="8" fill="#dc2626">1/ε</text><path d="M18,34 C80,45 120,76 160,70 C178,66 186,58 192,55" fill="none" stroke="#1d4ed8" stroke-dasharray="3,2" stroke-width="1.5"/></svg>`,
+  step_tu: `<svg viewBox="0 0 220 90" width="215"><line x1="20" y1="76" x2="210" y2="76" stroke="#334155"/><line x1="20" y1="76" x2="20" y2="8" stroke="#334155"/><line x1="20" y1="28" x2="205" y2="28" stroke="#94a3b8" stroke-dasharray="3,2"/><path d="M20,76 C45,65 55,22 76,16 C96,10 116,24 140,29 L205,28" fill="none" stroke="#1d4ed8" stroke-width="2"/><line x1="130" y1="26" x2="130" y2="76" stroke="#0f172a" stroke-dasharray="3,2"/><circle cx="130" cy="26" r="3.5" fill="#1d4ed8"/></svg>`
+};
+
+const QUIZ_DB = [
+  { trap:true, multi:false, q:"Mějme 2 systémy: G₁(s) = 10 / [(4s+1)(5s+1)] a G₂(s) = 10 / [(s+0,25)(s+0,2)]. Co platí?", opts:["G₂(s) má rychlejší dobu ustálení, protože má větší zesílení","Systém G₁(s) má totožnou dobu ustálení jako systém G₂(s)","G₁(s) má rychlejší dobu ustálení než G₂(s)","G₁(s) má pomalejší dobu ustálení než G₂(s)"], ans:[1], exp:"Oba systémy mají naprosto stejné póly (-0,25 a -0,2) i časové konstanty (4 a 5 s). Zesílení dobu ustálení neovlivňuje!" },
+  { trap:true, multi:false, q:"Vzorec X(s) = L⁻¹{ φ(s) · x(0) } vyjadřuje:", opts:["Vzorec pro výpočet obrazu stavových veličin spojitého systému","Vzorec pro výpočet matice přechodu","Vzorec pro výpočet obrazu matice přechodu","Neplatí ani jedna z ostatních odpovědí"], ans:[3], exp:"CHYTÁK! Vlevo je obraz X(s), ale vpravo je inverzní Laplaceova transformace L⁻¹, která vrací časovou funkci x(t), nikoliv obraz X(s)." },
+  { trap:true, multi:false, q:"Následující Nyquistův diagram přenosu UZAVŘENÉ smyčky nám říká, že:", svg:"nyq_nestab", opts:["Uzavřená smyčka bude nestabilní","Uzavřená smyčka bude stabilní","Otevřená smyčka bude nestabilní","Neplatí ani jedna z odpovědí"], ans:[3], exp:"CHYTÁK! Nyquistovo kritérium hodnotí stabilitu uzavřené smyčky výhradně z frekvenční charakteristiky OTEVŘENÉ smyčky!" },
+  { trap:false, multi:false, q:"Následující Nyquistův diagram přenosu OTEVŘENÉ smyčky nám říká, že:", svg:"nyq_stab", opts:["Uzavřená smyčka bude stabilní","Uzavřená smyčka bude na mezi stability","Uzavřená smyčka bude nestabilní","Otevřená smyčka bude stabilní"], ans:[0], exp:"Křivka G_o(jω) neobklopuje kritický bod [-1, j0] → uzavřená smyčka je stabilní." },
+  { trap:false, multi:false, q:"Následující Nyquistův diagram přenosu OTEVŘENÉ smyčky nám říká, že:", svg:"nyq_mez", opts:["Uzavřená smyčka bude stabilní","Uzavřená smyčka bude na mezi stability","Uzavřená smyčka bude nestabilní","Otevřená smyčka bude na mezi stability"], ans:[1], exp:"Křivka G_o(jω) prochází přesně bodem [-1, j0] → uzavřená smyčka je na mezi stability." },
+  { trap:true, multi:false, q:"Jaký je vztah mezi časovou konstantou v ČITATELI přenosu a pólem?", opts:["τ = |1/p|","τ = |1/n|","T = |1/p|","Takový vztah neexistuje"], ans:[3], exp:"CHYTÁK! V čitateli přenosu leží NULY, nikoliv póly (póly jsou ve jmenovateli)." },
+  { trap:true, multi:false, q:"U systému se setrvačností DRUHÉHO řádu odečítáme při hodnotě cca 63 % z ustálené hodnoty:", opts:["Časovou konstantu T₁","Časovou konstantu T₂","Dobu dopravního zpoždění","Ani jedna z uvedených odpovědí"], ans:[3], exp:"CHYTÁK! Při 63 % se odečítá u 1. řádu. U systému 2. řádu se odečítá při 72 % ustálené hodnoty!" },
+  { trap:true, multi:false, q:"V jakém bodě přechodové charakteristiky systému 2. řádu lze odečíst časovou konstantu systému?", opts:["V 63,2 % ustálené hodnoty","V 63 % ustálené hodnoty","V 72 % ustálené hodnoty","Ani jedna z uvedených odpovědí"], ans:[2], exp:"U systému 2. řádu se součet časových konstant odečítá v 72 % ustálené hodnoty (T₁+T₂ = t₁ / 1,2564)." },
+  { trap:true, multi:false, q:"Začíná-li logaritmická amplitudová frekvenční charakteristika (LAFCH) se sklonem +20 dB/dekádu, jedná se o LAFCH systému:", opts:["který obsahuje nulovou nulu v čitateli přenosu","který obsahuje nulový pól ve jmenovateli přenosu","který obsahuje nulovou nulu ve jmenovateli přenosu","který obsahuje nulový pól v čitateli přenosu"], ans:[0], exp:"+20 dB/dek na začátku = s v čitateli = nulová nula v čitateli. (-20 dB/dek = nulový pól ve jmenovateli)." },
+  { trap:false, multi:false, q:"Začíná-li LAFCH se sklonem −20 dB/dekádu, jedná se o LAFCH systému:", opts:["který obsahuje nulovou nulu v čitateli přenosu","který obsahuje nulový pól ve jmenovateli přenosu","který obsahuje nulovou nulu ve jmenovateli přenosu","který obsahuje nulový pól v čitateli přenosu"], ans:[1], exp:"-20 dB/dek na začátku odpovídá integrátoru 1/s, tedy nulovému pólu ve jmenovateli přenosu." },
+  { trap:true, multi:false, q:"Jakým způsobem lze řešit lineární i nelineární úlohy pomocí numerických metod?", opts:["Z diferenciální rovnice vyjádřím nejvyšší derivaci a řeším numerickou úlohu","Diferenciální rovnici rozdělím na rovnici stavovou a výstupní; je-li vyššího řádu, stavovou rovnici rozložím na množinu dif. rovnic 1. řádu","Rozložím stavovou i výstupní rovnici na množiny dif. a stavových rovnic 1. řádu","Ani jedna z uvedených odpovědí"], ans:[1], exp:"CHYTÁK (prosinec 2025): Rozkládá se pouze STAVOVÁ rovnice na soustavu rovnic 1. řádu (výstupní rovnice je algebraická!)." },
+  { trap:true, multi:false, q:"Časově invariantní systém je takový systém, který splňuje:", opts:["Jeho stavové veličiny se nemění v čase","Jeho parametry a stavové veličiny se nemění v čase","Jeho parametry se nemění v čase","Jeho parametry nejsou závislé na signálech"], ans:[2], exp:"CHYTÁK! Nemění se jen PARAMETRY systému (stavové veličiny se v čase normálně mění)." },
+  { trap:false, multi:false, q:"Jak bychom definovali pojem regulace?", opts:["Proces korigující chování regulátoru k dosažení požadovaného vstupu","Proces korigující chování regulovaného systému tak, aby bylo dosaženo předepsané (požadované) hodnoty nebo průběhu výstupu","Proces korigující chování regulátoru k dosažení požadovaného výstupu","Proces korigující chování regulovaného systému k dosažení požadovaného vstupu"], ans:[1], exp:"Nová otázka z prosince 2025: Regulací korigujeme chování REGULOVANÉHO SYSTÉMU k dosažení požadovaného VÝSTUPU." },
+  { trap:false, multi:true, q:"Vyberte správná tvrzení ohledně pojmu OVLÁDÁNÍ (více možností):", opts:["Operátor má informaci o procesu, zpětná vazba je přítomna","Operátor nemá informaci o procesu, zpětná vazba není přítomna","Ovládání je jiný název pro řízení v otevřené smyčce","Ovládání je jiný název pro řízení v uzavřené smyčce"], ans:[1,2], exp:"Ovládání = otevřená smyčka bez zpětné vazby (operátor nemá info o procesu). Regulace = uzavřená smyčka se zpětnou vazbou." },
+  { trap:true, multi:true, q:"Vyberte správná tvrzení pro stabilitu SPOJITÉHO systému (více možností):", opts:["Jsou-li póly systému záporné, je systém stabilní","Jsou-li reálné části pólů systému záporné, je systém stabilní","Je-li alespoň jedna reálná část pólů kladná a ostatní záporné, je systém nestabilní","Aby byl systém nestabilní, musí být všechny reálné části pólů kladné"], ans:[1,2], exp:"CHYTÁK! Póly mohou být komplexní (nelze říct 'póly jsou záporné'), správně jsou REÁLNÉ ČÁSTI pólů záporné; pro nestabilitu stačí jediný pól s Re(p) > 0." },
+  { trap:true, multi:true, q:"Vyberte správná tvrzení pro stabilitu DISKRÉTNÍHO systému (více možností):", opts:["Leží-li póly systému uvnitř (v oblasti) jednotkové kružnice, je systém stabilní","Jsou-li reálné části pólů systému záporné, je systém stabilní","Leží-li alespoň jeden nenásobný pól na jednotkové kružnici a ostatní uvnitř, je systém na mezi stability","Aby byl systém nestabilní, musí všechny póly ležet vně jednotkové kružnice"], ans:[0,2], exp:"Diskrétní stabilita se hodnotí podle JEDNOTKOVÉ KRUŽNICE (|z| < 1), nikoliv podle záporné reálné části!" },
+  { trap:false, multi:false, q:"Diskrétní systém 1. řádu:", opts:["Nemůže mít kmitavý charakter","Může mít kmitavý charakter, kmitavý charakter určuje koeficient ve zpětné vazbě se zpožděním o jeden krok","Může mít kmitavý charakter, určuje ho koeficient s integrátorem","Může mít kmitavý charakter, určuje ho amplituda vstupního signálu"], ans:[1], exp:"Na rozdíl od spojitého systému 1. řádu může diskrétní systém 1. řádu kmitat (y[k] + a·y[k-1] = d₁u[k] pro a > 0)." },
+  { trap:false, multi:false, q:"Přechodová charakteristika integrátoru s nulovou počáteční podmínkou je:", opts:["Heavisideův skok","Přímka se sklonem −20 dB/dek od nejnižších frekvencí","Přímka procházející počátkem","Neplatí ani jedna z ostatních odpovědí"], ans:[2], exp:"Integrál z jednotkového skoku η(t) je rampa y(t) = t — tedy přímka procházející počátkem." },
+  { trap:false, multi:true, q:"Impulsová charakteristika spojitého systému (více možností):", opts:["Je reakcí systému na Diracův impuls při nulových počátečních podmínkách","Je integrálem z přechodové charakteristiky","Je derivací přechodové charakteristiky","Je definována pro lineární i nelineární systémy"], ans:[0,2], exp:"g(t) = dh(t)/dt (derivace přechodové char.), reakce na Diracův impuls při nulových poč. podmínkách, JEN pro lineární systémy." },
+  { trap:false, multi:true, q:"Přechodová charakteristika (více možností):", opts:["Je definována pro lineární i nelineární systémy","Je definována jen pro lineární systémy","Je derivací impulsové charakteristiky","Je integrálem z impulsové charakteristiky"], ans:[1,3], exp:"Přechodová charakteristika h(t) = ∫g(t)dt je definována pouze pro lineární systémy." },
+  { trap:false, multi:false, q:"Co vyjadřuje následující obrázek?", svg:"nl_treni", opts:["Hystereze","Saturace","Statická charakteristika nelineárního systému typu tření","Pásmo necitlivosti","Reléová charakteristika"], ans:[2], exp:"Skok v nule se špičkou (statické tření vyšší než dynamické) = charakteristika typu TŘENÍ." },
+  { trap:false, multi:false, q:"Co vyjadřuje následující obrázek?", svg:"nl_sat", opts:["Saturace","Hystereze","Tření","Pásmo necitlivosti"], ans:[0], exp:"Lineární oblast uprostřed a omezení (strop/podlaha) na krajích = SATURACE." },
+  { trap:false, multi:false, q:"Co vyjadřuje následující obrázek?", svg:"nl_hyst", opts:["Dvoupolohová (reléová) charakteristika","Statická charakteristika typu hystereze","Saturace","Tření"], ans:[1], exp:"Šikmý rovnoběžník se šipkami = HYSTEREZE." },
+  { trap:false, multi:false, q:"Co vyjadřuje následující obrázek?", svg:"nl_rele", opts:["Hystereze","Pásmo necitlivosti","Dvoupolohová (reléová) statická charakteristika","Saturace"], ans:[2], exp:"Svislé přepínání mezi dvěma konstantními hladinami = DVOUPOHOVÁ (RELÉOVÁ) charakteristika." },
+  { trap:false, multi:false, q:"Následující Bodeho charakteristika vyjadřuje:", svg:"bode_rpd", opts:["Ideální PD regulátor","Reálný PD regulátor","PI regulátor","Reálný PID regulátor"], ans:[1], exp:"Rovně → +20 dB/dek (od 1/Td) → nahoře se narovná od 1/ε = REÁLNÝ PD regulátor." },
+  { trap:false, multi:false, q:"Následující Bodeho charakteristika vyjadřuje:", svg:"bode_rpid", opts:["Ideální PID regulátor","Reálný PID regulátor","Reálný PD regulátor","PI regulátor"], ans:[1], exp:"Vanička (-20 dB/dek → rovně → +20 dB/dek), která se vpravo od 1/ε narovná = REÁLNÝ PID regulátor." },
+  { trap:false, multi:false, q:"Vzorec G_R(s) = K_p + K_i/s + K_d·s vyjadřuje:", opts:["Přenos ideálního PID regulátoru v paralelní formě","Přenos reálného PID regulátoru v paralelní formě","Přenos ideálního PID regulátoru v sériové formě","Přenos reálného PD regulátoru"], ans:[0], exp:"Součet 3 větví bez derivačního filtru = ideální PID v paralelní formě." },
+  { trap:false, multi:false, q:"Vzorec G_R(s) = K · (T_d·s + 1) / (ε·s + 1) vyjadřuje:", opts:["Přenos ideálního PD regulátoru","Přenos reálného PD regulátoru","Přenos reálného PID regulátoru","Přenos PI regulátoru"], ans:[1], exp:"Obsahuje filtrační člen (εs + 1) ve jmenovateli = REÁLNÝ PD regulátor." },
+  { trap:false, multi:false, q:"Na následujícím obrázku je vyznačeno:", svg:"step_tu", opts:["Překmit","Doba náběhu","Doba ustálení","Neplatí ani jedna z uvedených odpovědí"], ans:[2], exp:"Svislá čára v místě, odkud už průběh zůstává v pásmu ustálené hodnoty = DOBA USTÁLENÍ." },
+  { trap:false, multi:false, q:"Frobeniův tvar:", opts:["Se používá pro přímé programování","Se používá pro sériové programování","Se používá pro paralelní programování","Neplatí ani jedna z ostatních odpovědí"], ans:[0], exp:"Frobeniův = přímé programování; Jordanův = paralelní programování." },
+  { trap:false, multi:false, q:"Jordanův tvar:", opts:["Se používá pro přímé programování","Se používá pro sériové programování","Se používá pro paralelní programování","Neplatí ani jedna z ostatních odpovědí"], ans:[2], exp:"Jordanův tvar rozkládá systém na paralelní větve 1. řádu = PARALELNÍ PROGRAMOVÁNÍ." },
+  { trap:false, multi:false, q:"Vzorec G(s) = C · [s·I − A]⁻¹ · B + D vyjadřuje:", opts:["Převod z vnitřního popisu na vnější","Převod z vnějšího popisu na vnitřní","Druhou stavovou rovnici","Výpočet matice přechodu"], ans:[0], exp:"Z matic A, B, C, D (vnitřní popis) získáváme přenos G(s) (vnější popis)." },
+  { trap:false, multi:false, q:"Operátorový přenos v Laplaceově i Z-transformaci (a frekvenční přenos) je roven:", opts:["Poměru obrazu výstupu k obrazu vstupu","Poměru obrazu výstupu k obrazu vstupu při nulových počátečních podmínkách","Poměru obrazu výstupu k obrazu vstupu při jakýchkoliv počátečních podmínkách","Patří do vnitřního popisu systému"], ans:[1], exp:"Vždy musí být splněna podmínka NULOVÝCH POČÁTEČNÍCH PODMÍNEK (a jde o vnější popis)." },
+  { trap:false, multi:true, q:"Fázová bezpečnost vyjadřuje (více možností):", opts:["O kolik lze změnit zesílení otevřené smyčky na mez stability","Záporná změna fáze, která přivede uzavřený obvod na mez stability","Se určuje z Bodeho (LAFFCH) anebo Nyquistova diagramu","Neplatí ani jedna z odpovědí"], ans:[1,2], exp:"Fázová bezpečnost = záporná změna fáze na mez stability (určuje se z Bodeho nebo Nyquista). Změna zesílení je amplitudová bezpečnost!" },
+  { trap:false, multi:false, q:"Jaký je vztah mezi ω_ř (kmitočet řezu) a dynamikou regulačního obvodu?", opts:["Čím je ω_ř vyšší, tím rychlejší je regulační děj (a čím nižší, tím pomalejší)","Čím je ω_ř vyšší, tím pomalejší je regulační děj","Vztah neexistuje","Neplatí ani jedna z odpovědí"], ans:[0], exp:"Vyšší ω_ř = širší pásmo = rychlejší regulační děj (nižší ω_ř = pomalejší děj)." },
+  { trap:false, multi:false, q:"Michajlovovo kritérium stability regulačního obvodu:", opts:["Hodnotí stabilitu uzavřeného RO na základě frekvenční charakteristiky otevřené smyčky","Hodnotí stabilitu uzavřeného RO na základě charakteristického polynomu přenosu uzavřené smyčky","Hodnotí stabilitu z přechodové charakteristiky","Neplatí ani jedna z odpovědí"], ans:[1], exp:"Michajlov dosazuje s = jω do charakteristického polynomu UZAVŘENÉ smyčky." },
+  { trap:false, multi:false, q:"Kvadratické integrační kritérium:", opts:["Slouží k vyhodnocení kvality v kmitočtové oblasti","Nelze použít pro regulační obvody s překmitem","Lze použít pro regulační obvody, jejichž odezva na jednotkový skok obsahuje překmit","Používá se jen pro nelineární systémy"], ans:[2], exp:"Protože e(t)² je vždy nezáporné, záporná odchylka při překmitu se neodečítá — proto LZE použít i s překmitem!" },
+  { trap:true, multi:true, q:"Máme regulovaný systém s NENULOVÝMI póly. Jaký regulátor zajistí nulovou odchylku v ustáleném stavu pro KONSTANTNÍ řídicí signál?", opts:["P regulátor","PD regulátor","I regulátor","PI regulátor","PID regulátor"], ans:[2,3,4], exp:"Potřebujeme alespoň 1 nulový pól v G_o(s) → regulátor musí obsahovat I-složku: I, PI, PID!" },
+  { trap:false, multi:true, q:"U OFFLINE identifikace platí následující tvrzení (více možností):", opts:["Používají se rekurzivní algoritmy","Používají se nerekurzivní algoritmy","Nejdříve v experimentu naměříme data a až poté jednorázově provedeme identifikaci","Při výpočtu potřebujeme mít veškerá data v paměti"], ans:[1,2,3], exp:"Offline = nerekurzivní, jednorázově po naměření, nutná všechna data v paměti. (Online = rekurzivní v reálném čase)." },
+  { trap:false, multi:true, q:"Výsledkem ANALYTICKÉ identifikace je (více možností):", opts:["Diferenciální (diferenční) rovnice","Frekvenční charakteristika systému","Přenos systému","Stavový popis systému"], ans:[0,3], exp:"Analytická identifikace vychází z fyzikálních zákonů → výsledkem jsou diferenciální rovnice a stavový popis." },
+  { trap:true, multi:false, q:"Jak volíme vzorkovací periodu u diskretizace spojitého systému metodou PODSUNUTÍ A/Č?", opts:["Volíme T_s ≃ T₁/10, kde T₁ je NEJVĚTŠÍ časová konstanta soustavy","Volíme T_s ≃ T₁/10, kde T₁ je nejmenší časová konstanta soustavy","Vzorkovací perioda by měla být co nejmenší","Na velikosti periody nezáleží"], ans:[0], exp:"CHYTÁK ze skript (přednáška 12): V oficiální tabulce je T ≃ T₁/10, kde T₁ je NEJVĚTŠÍ časová konstanta (podsunutí A/Č se používá pro větší T_s)." },
+  { trap:false, multi:false, q:"Co nám říká vzorkovací (Shannon-Kotělnikův) teorém?", opts:["f_s > 2 · f_max","f_s < 2 · f_max","f_s > 10 · f_max","f_s < 0,1 · f_max"], ans:[0], exp:"Vzorkovací frekvence musí být větší než dvojnásobek maximální frekvence v signálu: f_s > 2·f_max." }
+];
+
+let qList = [], qIdx = 0, qScore = 0, qMode = "exam20", qChecked = false, qMistakes = [];
+
+function startQuiz(mode) {
+  qMode = mode; qIdx = 0; qScore = 0; qChecked = false; qMistakes = [];
+  let pool = QUIZ_DB.map((q, i) => ({ ...q, id: i }));
+  if (mode === "traps") pool = pool.filter(q => q.trap);
+  // Shuffle
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  qList = mode === "exam20" ? pool.slice(0, 20) : pool;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const area = document.getElementById("quiz-area");
+  const bar = document.getElementById("quiz-bar-fill");
+  if (qIdx >= qList.length) {
+    bar.style.width = "100%";
+    const pct = Math.round((qScore / qList.length) * 100);
+    const pass = pct >= 60;
+    area.innerHTML = `
+      <div class="result-box ${pass ? '' : 'red'}" style="text-align:center; padding:18px">
+        <div style="font-size:1.4rem; font-weight:800">Výsledek: ${qScore} / ${qList.length} bodů (${pct} %)</div>
+        <div style="margin-top:4px; font-weight:700">${pass ? 'Super práce — zkouškovou teorii máš pod kontrolou!' : 'Projdi si chyby níže a dej ještě jedno kolo chytáků.'}</div>
+        <button class="btn btn-purple" style="margin-top:10px" onclick="startQuiz('${qMode}')">Spustit znovu (nové promíchání)</button>
+      </div>
+      ${qMistakes.length ? `<h3>Přehled tvých chyb (${qMistakes.length}):</h3>` + qMistakes.map(m => `
+        <div class="theo-item" style="border-left:4px solid #dc2626">
+          <div class="theo-q">${m.q}</div>
+          <div class="theo-a">Správně: ${m.ans.map(i => m.opts[i]).join(" | ")}</div>
+          <div class="theo-note">${m.exp}</div>
+        </div>`).join("") : '<div class="result-box">Bez jediné chyby! ✔</div>'}`;
+    return;
+  }
+  bar.style.width = `${Math.round((qIdx / qList.length) * 100)}%`;
+  const q = qList[qIdx];
+  const type = q.multi ? "checkbox" : "radio";
+  area.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:0.84rem; color:#475569; font-weight:700">
+      <span>Otázka ${qIdx + 1} z ${qList.length} ${q.trap ? '<span class="badge badge-hot" style="margin-left:6px">CHYTÁK</span>' : ''}</span>
+      <span>Průběžné skóre: ${qScore} / ${qIdx}</span>
+    </div>
+    <div style="font-size:1.02rem; font-weight:800; margin-bottom:8px">${q.q}</div>
+    <div class="hint" style="margin-bottom:8px">${q.multi ? 'Vyber JEDNU NEBO VÍCE možností:' : 'Vyber JEDNU možnost:'}</div>
+    ${q.svg ? `<div class="svg-box" style="max-width:260px">${Q_SVGS[q.svg]}</div>` : ''}
+    <div id="quiz-opts">
+      ${q.opts.map((o, i) => `
+        <label class="quiz-opt" id="qopt-${i}">
+          <input type="${type}" name="qans" value="${i}">
+          <span>${o}</span>
+        </label>`).join("")}
+    </div>
+    <div id="quiz-feedback"></div>
+    <div style="margin-top:10px; display:flex; gap:8px">
+      <button class="btn btn-purple" id="btn-check" onclick="checkAnswer()">Vyhodnotit odpověď</button>
+      <button class="btn btn-green" id="btn-next" style="display:none" onclick="nextQuestion()">Další otázka →</button>
+    </div>`;
+  qChecked = false;
+}
+
+function checkAnswer() {
+  if (qChecked) return;
+  const q = qList[qIdx];
+  const selected = Array.from(document.querySelectorAll('input[name="qans"]:checked')).map(el => parseInt(el.value, 10));
+  if (!selected.length) return;
+  qChecked = true;
+  const isCorrect = selected.length === q.ans.length && selected.every(v => q.ans.includes(v));
+  if (isCorrect) qScore++; else qMistakes.push(q);
+
+  q.opts.forEach((_, i) => {
+    const lbl = document.getElementById("qopt-" + i);
+    const inAns = q.ans.includes(i), inSel = selected.includes(i);
+    if (inAns && inSel) lbl.classList.add("correct");
+    else if (inAns && !inSel) lbl.classList.add("missed");
+    else if (!inAns && inSel) lbl.classList.add("wrong");
+  });
+  document.getElementById("quiz-feedback").innerHTML = `
+    <div class="quiz-expl" style="border-left-color:${isCorrect ? '#059669' : '#dc2626'}; background:${isCorrect ? '#ecfdf5' : '#fef2f2'}">
+      <b>${isCorrect ? 'Správně! ✔' : 'Chyba ✖'}</b> ${q.exp}
+    </div>`;
+  document.getElementById("btn-check").style.display = "none";
+  document.getElementById("btn-next").style.display = "inline-block";
+}
+function nextQuestion() { qIdx++; renderQuestion(); }
+
+// ==================== ORAL EXAM (8 TOPICS) ====================
+const ORAL_TOPICS = [
+  {
+    n:1, title:"1) Základní dynamické systémy",
+    pitch:"Začni definicí dynamického systému (výstup závisí i na minulosti, popis ODE/přenos) a klasifikací (kauzální, LTI, spojitý vs. diskrétní). Pak vyjmenuj základní typy systémů podle řádu a nakresli jejich přechodové charakteristiky.",
+    bullets:[
+      "<b>Proporcionální (statický):</b> y(t) = K·u(t), bez dynamiky, nulové zpoždění.",
+      "<b>Integrátor (1/s):</b> přechodová char. = přímka procházející počátkem, LAFCH −20 dB/dek, fáze −90°, vnáší astatismus.",
+      "<b>Setrvačný 1. řádu:</b> G(s) = K / (Ts+1). Nemůže kmitat, 1 reálný pól p = −1/T. Časovou konstantu T odečítáme v <b>63,2 %</b> ustálené hodnoty (nebo z tečny v počátku).",
+      "<b>Setrvačný 2. řádu:</b> G(s) = K / (T²s² + 2ξTs + 1). Podle tlumení ξ: ξ ≥ 1 aperiodický (2 reálné póly, odečet v <b>72 %</b>), 0 < ξ < 1 tlumený kmitavý (komplexně sdružené póly), ξ = 0 netlumený kmitavý (ryze imaginární póly).",
+      "<b>Dopravní zpoždění:</b> G(s) = e^(−T_d·s) – posouvá signál v čase, nemění amplitudu, výrazně zhoršuje fázi (φ = −ωT_d) a stabilitu!",
+      "<b>Diskrétní systém 1. řádu:</b> y[k] + a·y[k−1] = d₁·u[k] → <b>MŮŽE KMITAT</b> pro a > 0 (nemá spojitý ekvivalent!)."
+    ],
+    qa:"<b>Časté dotazy:</b> Jak se liší impulsová a přechodová charakteristika? (Derivace/integrál, reakce na Dirac vs. Heaviside, jen pro lineární). Co je řád astatismu? (Počet nulových pólů ve jmenovateli)."
+  },
+  {
+    n:2, title:"2) Stavový popis, metody programování, řešení stavových rovnic",
+    pitch:"Rozliš vnější popis (black-box: G(s), dif. rovnice) a vnitřní popis (stavový prostor: matice A, B, C, D). Napiš obě stavové rovnice, vysvětli převody a ukaž přímé vs. paralelní programování.",
+    bullets:[
+      "<b>Stavové rovnice:</b> 1. stavová (soustava ODE 1. řádu): <code>ẋ(t) = A·x(t) + B·u(t)</code>; 2. výstupní (lineární algebraická): <code>y(t) = C·x(t) + D·u(t)</code>. Počet stavů n = řád ODE = počet integrátorů.",
+      "<b>Matice:</b> A (systémová – vlastní čísla = póly = stabilita), B (vstupní), C (výstupní), D (přímé vazby). Převod vnitřní → vnější: <code>G(s) = C·(sI − A)⁻¹·B + D</code>.",
+      "<b>Metody programování (převod vnější → vnitřní, není jednoznačný!):</b> 1) <b>Přímé (Frobeniův tvar)</b> – z polynomu G(s), integrátory v sérii, v posledním řádku A jsou −a₀, −a₁, …, −a_{n-1}; 2) <b>Paralelní (Jordanův tvar)</b> – z parciálních zlomků R_i/(s−p_i), diagonální matice A s póly; 3) <b>Sériové</b> – součin dílčích přenosů.",
+      "<b>Řešení stavové rovnice:</b> Obraz matice přechodu <code>Φ(s) = (sI − A)⁻¹</code>, matice přechodu <code>Φ(t) = L⁻¹{Φ(s)} = e^(At)</code>. Homogenní (u=0): <code>X_h(s) = Φ(s)·x(0)</code>. Úplné: <code>X_u(s) = Φ(s)·[x(0) + B·U(s)]</code>.",
+      "<b>Řiditelnost a pozorovatelnost:</b> Kalmánova kritéria – hodnost matice řiditelnosti <code>Q_R = [B, AB, ..., A^(n-1)B]</code> a pozorovatelnosti <code>Q_P = [C; CA; ...; CA^(n-1)]</code> musí být rovna n."
+    ],
+    qa:"<b>Časté dotazy:</b> Proč převod vnější→vnitřní není jednoznačný? (Stejné chování vstup-výstup může mít různé vnitřní struktury). Jak ověříš řešení v Simulinku? (Nakreslit smyčku s integrátorem, počáteční podmínkou x(0), maticí A a vstupem B·u)."
+  },
+  {
+    n:3, title:"3) Regulační obvod, jednotlivé typy konvenčních regulátorů",
+    pitch:"Nakresli uzavřený regulační obvod s veličinami w, e, u, v, y, vysvětli rozdíl mezi ovládáním a regulací, napiš 4 přenosy (Go, Gw, Ge, Gv) a popiš P, I, PI, PD, PID (ideální vs. reálný).",
+    bullets:[
+      "<b>Regulace vs. Ovládání:</b> Regulace = uzavřená smyčka se zpětnou vazbou (koriguje chování soustavy na požadovaný výstup). Ovládání = otevřená smyčka bez ZV. Úkoly: G_w ≐ 1, G_v ≐ 0, lim e(t) = 0.",
+      "<b>Přenosy RO:</b> Otevřená <code>G_o = G_R·G</code>, řízení <code>G_w = G_o/(1+G_o)</code>, odchylka <code>G_e = 1/(1+G_o)</code>, porucha <code>G_v = G/(1+G_o)</code>; obraz odchylky <code>E(s) = W(s)·G_e(s)</code>.",
+      "<b>P regulátor (K_p):</b> rychlý, jednoduchý, ale u statické soustavy má <b>trvalou regulační odchylku</b>; velké K_p může způsobit nestabilitu.",
+      "<b>I regulátor (K_i/s):</b> odstraňuje trvalou odchylku (vnáší astatismus), ale je pomalý a zhoršuje stabilitu (fáze −90°).",
+      "<b>PI regulátor:</b> kombinace rychlosti P a nulové trvalé odchylky I – nejpoužívanější v praxi.",
+      "<b>PD regulátor:</b> D-složka předvídá trend (zrychluje děj, zlepšuje fázovou bezpečnost), ale zesiluje šum a je fyzikálně nerealizovatelný → <b>reálný PD</b> má filtr <code>K(T_d s+1)/(εs+1)</code>.",
+      "<b>PID regulátor:</b> Paralelní <code>K_p + K_i/s + K_d s</code> vs. sériová forma; reálný PID má derivační filtr <code>T_f s + 1</code>."
+    ],
+    qa:"<b>Časté dotazy:</b> Proč se v praxi nepoužívá ideální PD/PID? (Čistá derivace má nekonečné zesílení pro vysoké frekvence → zesiluje měřicí šum a není kauzální/realizovatelná)."
+  },
+  {
+    n:4, title:"4) Stabilita regulačních obvodů",
+    pitch:"Definuj stabilitu (odezva na konečný impuls/vstup odezní), rozděl kritéria na algebraická (póly, Hurwitz/Routh) a frekvenční (Nyquist, Michajlov), a nezapomeň na stabilitu v z-rovině!",
+    bullets:[
+      "<b>Spojitý systém (s-rovina):</b> Stabilní ⇔ všechny póly mají <b>Re(p_i) < 0</b> (levá polorovina). Mez stability = jednoduché póly na ose Im (ostatní vlevo). Nestabilní = ∃ pól s Re(p) > 0 (nebo násobný na ose Im).",
+      "<b>Diskrétní systém (z-rovina):</b> Stabilní ⇔ všechny póly leží <b>uvnitř jednotkové kružnice |z_i| < 1</b>. Mez stability = alespoň 1 jednoduchý pól na |z|=1 a ostatní uvnitř.",
+      "<b>Nyquistovo kritérium:</b> Hodnotí stabilitu <b>uzavřené smyčky</b> z kmitočtové char. <b>otevřené smyčky G_o(jω)</b>. Zjednodušené (G_o stabilní): uzavřená smyčka je stabilní, pokud křivka G_o(jω) <b>neobklopuje bod [−1, j0]</b>. Úplné (G_o má p nestabilních pólů): musí obklopit [−1, j0] v kladném směru p/2-krát pro ω ∈ (0,∞). Výhoda: funguje i s dopravním zpožděním a bez analytického modelu!",
+      "<b>Michajlovovo kritérium:</b> Dosadíme s = jω do charakteristického polynomu <b>uzavřené smyčky</b> N(s) = 0. Pro stabilní systém n-tého řádu křivka N(jω) začíná na kladné ose Re a prochází postupně v kladném směru právě n kvadranty (změna fáze n·π/2)."
+    ],
+    qa:"<b>Časté dotazy:</b> Co je nutná podmínka stability (Stodolova)? (Všechny koeficienty char. polynomu musí být kladné / stejného znaménka a nenulové – pro řád ≥ 3 ale nestačí!). Lze Nyquist použít pro diskrétní systémy? (V ARS přednáškách se uvádí jen pro spojité)."
+  },
+  {
+    n:5, title:"5) Kvalita regulace (časová, kmitočtová, integrální kritéria, statická přesnost)",
+    pitch:"Stabilita nestačí – obvod musí regulovat rychle, přesně a s malým překmitem. Rozděl hodnocení kvality na 4 oblasti: časovou, kmitočtovou, integrální kritéria a statickou přesnost.",
+    bullets:[
+      "<b>Časová oblast (z přechodové char. uzavřené smyčky):</b> doba náběhu (t_n), maximální překmit (σ_max), doba ustálení (T_u – vstup do pásma ±2 % nebo ±5 %), trvalá regulační odchylka e(∞).",
+      "<b>Kmitočtová oblast (z Bodeho LAFFCH otevřené smyčky G_o):</b> <b>Amplitudová bezpečnost G_m</b> (při ω_F, kde φ = −180° – o kolik lze zvýšit zesílení na mez stability); <b>Fázová bezpečnost P_m</b> (při ω_Ř, kde |G_o|=0 dB – záporná změna fáze na mez stability, požadavek <b>30° až 60°</b> pro malý překmit); <b>Kmitočet řezu ω_Ř</b> (čím vyšší ω_Ř, tím rychlejší děj!).",
+      "<b>Integrální kritéria:</b> Lineární <code>I_L = ∫e(t)dt</code> (jen bez překmitu!); Kvadratické <code>I_k = ∫e²(t)dt</code> (<b>lze i s překmitem</b>, trestá velké odchylky); IAE <code>∫|e(t)|dt</code>; ITAE <code>∫t·|e(t)|dt</code> (silně penalizuje dlouhé kmitání).",
+      "<b>Statická přesnost:</b> Věta o konečné hodnotě <code>e(∞) = lim_{s→0} s·W(s)·G_e(s)</code>. Nulová odchylka pro skok → řád astatismu G_o ≥ 1 (I/PI/PID); pro rampu → astatismus ≥ 2."
+    ],
+    qa:"<b>Časté dotazy:</b> Jaký je požadovaný tvar LAFCH otevřené smyčky? (Vysoké zesílení v nízkých frekvencích pro přesnost, sklon −20 dB/dek v okolí ω_Ř pro dobrou P_m 30–60°, co nejvyšší ω_Ř pro rychlost, strmý pokles na vysokých frekvencích proti šumu)."
+  },
+  {
+    n:6, title:"6) Diskretizace regulátoru, požadavky na periodu vzorkování",
+    pitch:"Vysvětli řetězec A/D převodu (vzorkování, kvantování, kódování) a D/A (tvarovač 0. řádu), dva přístupy k návrhu číslicového řízení (předsunutí vs. podsunutí A/D), metody diskretizace (ZOBD, DOBD, Tustin) a volbu T_s.",
+    bullets:[
+      "<b>A/D a D/A řetězec:</b> Vzorkování (odběr v kT) → Kvantování (zaokrouhlení na stupně, krok LSB) → Kódování (binární slovo) → Číslicový regulátor → Tvarování (ZOH, tvarovač 0. řádu H₀(s) = (1−e^(−sT))/s).",
+      "<b>Předsunutí A/D:</b> Navrhneme spojitý PID a pak ho diskretizujeme na PSD (malé T_s). <b>Podsunutí A/Č:</b> Převodníky přiřadíme k soustavě, převedeme soustavu do Z-transformace (velké T_s).",
+      "<b>Metody numerické integrace / derivace:</b> <b>ZOBD</b> (zpětná obdélníková: (x[k]−x[k−1])/T, konstantní úseky), <b>DOBD</b> (dopředná: (x[k+1]−x[k])/T), <b>Tustin</b> (lichoběžníková / bilineární transformace, přímkové úseky).",
+      "<b>Přírůstkový PSD algoritmus (ZOBD):</b> <code>u[k] = u[k−1] + q₀e[k] + q₁e[k−1] + q₂e[k−2]</code>, kde <code>q₀ = k_p(1+T_s/T_I+T_D/T_s)</code>, <code>q₁ = −k_p(1+2T_D/T_s)</code>, <code>q₂ = k_p·T_D/T_s</code>.",
+      "<b>Požadavky na T_s:</b> Teoretický limit = <b>Shannon-Kotělnikův teorém f_s > 2·f_max</b>. Prakticky v řízení: <b>T_s ≈ 0,1·τ_min</b> (pro PID→PSD) nebo T_s ≃ T₁/10, případně (1/6 až 1/15)·T_95. Příliš velké T_s → ztráta informace a nestabilita; příliš malé T_s → zbytečná zátěž CPU a zaokrouhlovací chyby."
+    ],
+    qa:"<b>Časté dotazy:</b> Výhoda přírůstkového algoritmu PSD oproti polohovému? (Snadné beznárazové přepínání manuál/automat a ochrana proti anti-windup při saturaci akčního zásahu)."
+  },
+  {
+    n:7, title:"7) Identifikace systémů (analytická, experimentální, postup, rozdělení)",
+    pitch:"Identifikace je získání matematického modelu systému. Rozděl ji na analytickou (z fyziky) a experimentální (z měření), popiš postup experimentální identifikace a hlavní členění (offline/online, aktivní/pasivní, parametrická/neparametrická).",
+    bullets:[
+      "<b>Analytická identifikace:</b> Odvození z fyzikálních zákonů (Newton, Kirchhoff, bilance hmoty/energie) → výsledkem je <b>diferenciální (diferenční) rovnice</b> a <b>stavový popis</b>.",
+      "<b>Experimentální identifikace:</b> Určení modelu z naměřených vstupně-výstupních dat (black-box). Postup: 1) Návrh experimentu a výběr budicího signálu (skok, PRBS, harmonický), 2) Naměření a předzpracování dat (odstranění trendu, šumu, odlehlých hodnot), 3) Volba struktury a řádu modelu, 4) Odhad parametrů (metoda nejmenších čtverců, odečítání z přechodové char. nebo aproximace LAFCH tečnami ±20 dB/dek), 5) <b>Verifikace / validace modelu</b> na nezávislých datech.",
+      "<b>Rozdělení experimentální identifikace:</b><br>• <b>Offline</b> (nerekurzivní, po naměření jednorázově, vyžaduje všechna data v paměti) vs. <b>Online</b> (rekurzivní v reálném čase, průběžný odhad).<br>• <b>Aktivní</b> (přivádíme umělý testovací signál) vs. <b>Pasivní</b> (měříme za běžného provozu).<br>• <b>Neparametrická</b> (přechodová/frekvenční char.) vs. <b>Parametrická</b> (přenos, ARX, stavový model)."
+    ],
+    qa:"<b>Časté dotazy:</b> Jak určíš přenos ze změřené LAFCH? (Proložíš tečny se sklony 0, ±20, ±40 dB/dek; průsečíky dávají zlomové frekvence ω_i → časové konstanty τ_i = 1/ω_i; lom dolů = pól, lom nahoru = nula)."
+  },
+  {
+    n:8, title:"8) Luenbergerův pozorovatel – postup návrhu, požadavky na systémovou matici",
+    pitch:"Vysvětli PROČ pozorovatel potřebujeme (stavové řízení potřebuje znát celý vektor x(t), ale v praxi měříme jen výstup y(t) – některé stavy jsou neměřitelné nebo drahé na senzory). Nakresli schéma, napiš rovnici chyby a postup návrhu matice L.",
+    bullets:[
+      "<b>Princip:</b> Paralelně k reálné soustavě běží její matematický model <code>ẋ_m = A·x_m + B·u + L·(y − y_m)</code>, kde <code>y_m = C·x_m</code>. Korekční člen <code>L·(y − y_m)</code> tlačí odhad x_m ke skutečnému stavu x.",
+      "<b>Dynamika chyby odhadu e = x − x_m:</b> Odečtením rovnic dostaneme <code>ė = (A − L·C)·e = A*·e</code>. Matice <b>A* = A − L·C</b> je systémová matice dynamiky pozorovatele!",
+      "<b>Požadavky na systémovou matici A*:</b> 1) Musí být <b>asymptoticky stabilní</b> (všechna vlastní čísla Re(λ_i) < 0, aby chyba e(t) → 0); 2) Musí mít <b>rychlejší dynamiku než samotná soustava</b> (obvykle <b>5× až 10× rychlejší časové konstanty</b>, tedy vlastní čísla/póly 5× až 10× dál vlevo v s-rovině), ale ne nekonečně rychlou (jinak zesiluje šum měření y!).",
+      "<b>Postup návrhu (krok za krokem):</b> 1) Ověřit <b>pozorovatelnost</b> (<code>rank(obsv(A,C)) == n</code> — bez ní nelze libovolně umístit póly A*!); 2) Zjistit póly soustavy <code>eig(A)</code> a časové konstanty; 3) Zvolit cílové póly P (např. 10× rychlejší) a sestavit cílový char. polynom <code>∏(λ − P_i)</code>; 4) Sestavit <code>det(λI − (A − L·C))</code> se symbolickým vektorem L; 5) Porovnáním koeficientů u mocnin λ získat lineární soustavu rovnic pro L₁, …, L_n a vyřešit ji."
+    ],
+    qa:"<b>Časté dotazy:</b> Co když systém není pozorovatelný? (Matice pozorovatelnosti má hodnost < n, soustava rovnic pro L je singulární / nemá řešení — pozorovatel plného řádu nelze navrhnout). Proč nedáme póly pozorovatele 1000× rychlejší? (Zesílení L by bylo obrovské a pozorovatel by extrémně zesiloval šum ze snímače)."
+  }
+];
+
+function renderOral() {
+  document.getElementById("oral-list").innerHTML = ORAL_TOPICS.map((t, idx) => `
+    <details class="oral-card" ${idx === 0 ? 'open' : ''}>
+      <summary><span>${t.title}</span><span style="font-size:0.78rem; color:#64748b">Rozbalit / Sbalit ▾</span></summary>
+      <div class="oral-body">
+        <div class="oral-pitch"><b>Co říct u tabule jako první (30s kostra):</b> ${t.pitch}</div>
+        <ul>${t.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+        ${t.n === 8 ? `<div class="svg-box">${SVG_LUENBERGER}</div>` : ''}
+        ${t.n === 2 ? `<div class="svg-box">${SVG_SIMULINK}</div>` : ''}
+        <div class="oral-qa">${t.qa}</div>
+      </div>
+    </details>`).join("");
+}
+function toggleAllOral(open) {
+  document.querySelectorAll("details.oral-card").forEach(d => d.open = open);
+}
+
+// ==================== THEORY SEARCH (EXPANDED WITH 2025/26 EXAM) ====================
 const THEORY_DB = [
-  { cat:"Základy", q:"Kauzální systém", a:"Platí u něj příčina → následek." },
-  { cat:"Základy", q:"Časově invariantní systém", a:"Jeho parametry se nemění v čase.", note:"Pozor: stavové veličiny se v čase mění!" },
-  { cat:"Základy", q:"Statický systém", a:"Všechny veličiny jsou jednoznačně určeny okamžitými hodnotami řídicích veličin." },
-  { cat:"Základy", q:"Deterministický systém", a:"Hodnoty výstupních veličin jsou jednoznačně určeny průběhem vstupních veličin (určité příčině odpovídá vždy stejný následek)." },
-  { cat:"Základy", q:"Systém se soustředěnými parametry", a:"Má konečný počet stavových veličin + lze popsat konečným počtem parametrů + lze popsat obyčejnou diferenciální rovnicí (ODE).", note:"Více správných odpovědí – všechny 3!" },
-  { cat:"Základy", q:"Lineární systém / zákon aditivity / homogenity", a:"Splňuje zákon superpozice = aditivita (celková odezva = součet dílčích odezev) + homogenita (vstup·konstanta → výstup·konstanta)." },
-  { cat:"Základy", q:"Řád diferenciální rovnice / počet stavů", a:"Je roven nejvyšší derivaci výstupu = odpovídá počtu stavových veličin = kolik integrátorů má stavové schéma." },
-  { cat:"Základy", q:"BLACK-BOX systém & MIMO", a:"Black-box = není známa vnitřní struktura (matice A,B,C,D), ale lze popsat dif. rovnicí. MIMO = Multiple Input Multiple Output." },
-  { cat:"Transformace", q:"Laplaceovy obrazy signálů (Dirac, Heaviside, konstanta, rampa, kvadratický)", a:"Diracův impuls (nekonečně úzký, plocha 1) → 1 | Heavisideův skok (0→1 v t=0) → 1/s | w(t)=k → k/s | w(t)=kt → k/s² | w(t)=kt² → v Moodle bylo zaškrtnuto k/s³ (matematicky 2k/s³)." },
-  { cat:"Transformace", q:"Věta o konečné hodnotě funkce v Laplaceově transformaci", a:"f(∞) = lim(s→0) s·F(s)." },
-  { cat:"Transformace", q:"Operátorový přenos G(s), G(z) a frekvenční přenos", a:"Poměr obrazu výstupu ku obrazu vstupu PŘI NULOVÝCH POČÁTEČNÍCH PODMÍNKÁCH. Patří do VNĚJŠÍHO popisu." },
-  { cat:"Charakteristiky", q:"Přechodová charakteristika (normovaná) vs. Impulsová charakteristika", a:"Normovaná přechodová = odezva na jednotkový skok = integrál z impulsové = JEN pro lineární systémy. Impulsová = reakce na Diracův impuls (nulové poč. podm.) = derivace přechodové." },
-  { cat:"Charakteristiky", q:"Odečítání časové konstanty: 1. řád vs. 2. řád (63 % vs. 72 %)", a:"1. řád: při 63 % (63,2 %) ustálené hodnoty. 2. řád: při 72 % ustálené hodnoty!", note:"CHYTÁK: u 2. řádu při 63 % je správně 'Ani jedna z uvedených odpovědí'!" },
-  { cat:"Charakteristiky", q:"Zesílení systému K", a:"Rozdíl ustálené a počáteční hodnoty výstupu podělený rozdílem ustálené a počáteční hodnoty vstupu: K = (y(∞)-y(0)) / (u(∞)-u(0))." },
-  { cat:"Charakteristiky", q:"Vztah mezi časovou konstantou v ČITATELI přenosu a pólem?", a:"Takový vztah neexistuje! (Póly jsou ve jmenovateli, τ = |1/p|; v čitateli jsou nuly).", note:"Častý chyták v Moodle!" },
-  { cat:"Dynamika", q:"Diskrétní systém 1. řádu", a:"Může mít kmitavý charakter; kmitavý charakter určuje koeficient ve zpětné vazbě se zpožděním o jeden krok." },
-  { cat:"Dynamika", q:"Integrátor / Kmitavý netlumený systém / Astatismus", a:"Přechodová char. integrátoru (nulová poč. podm.) = přímka procházející počátkem. Netlumený kmitavý = ryze imaginární póly. Řád astatismu = počet nulových pólů (přechodová char. neustále roste/klesá)." },
-  { cat:"Dynamika", q:"Systém se setrvačností 1. řádu", a:"Běžně se používá pro aproximaci reálných soustav, kde výrazně dominuje jedna časová konstanta nad ostatními." },
-  { cat:"Stabilita", q:"Stabilita spojitého vs. diskrétního systému", a:"Spojitý: všechny Re(p) < 0 → stabilní; alespoň jedna Re(p) > 0 → nestabilní. Diskrétní: póly uvnitř jednotkové kružnice → stabilní; 1 nenásobný pól na kružnici a ostatní uvnitř → mez stability." },
-  { cat:"Stabilita", q:"Nyquistovo kritérium stability", a:"Hodnotí stabilitu UZAVŘENÉ smyčky na základě frekvenční charakteristiky OTEVŘENÉ smyčky. Zjednodušené: neobklopuje [-1, j0] → stabilní; prochází [-1, j0] → mez stability; obklopuje → nestabilní.", note:"CHYTÁK: Pokud obrázek říká 'přenosu UZAVŘENÉ smyčky' → správně je 'Neplatí ani jedna z odpovědí'!" },
-  { cat:"Stabilita", q:"Michajlovovo kritérium stability", a:"Hodnotí stabilitu uzavřeného RO na základě charakteristického polynomu přenosu uzavřené regulační smyčky." },
-  { cat:"Stavový popis", q:"Matice A, B, C, D a 1. & 2. stavová rovnice", a:"1. rovnice = soustava dif. rovnic 1. řádu (derivace stavů ↔ stavy a vstupy). 2. rovnice = soustava lineárních rovnic (stavy, vstupy ↔ výstupy). A = systémová (stabilita, čas. konstanty), B = vstupní, C = výstupní, D = přímé vazby." },
-  { cat:"Stavový popis", q:"Převody, matice přechodu Φ, Frobeniův vs. Jordanův tvar, řiditelnost", a:"G(s) = C[sI-A]⁻¹B + D je převod z VNITŘNÍHO na VNĚJŠÍ. Vnější → vnitřní má více popisů. Φ(s)=[sI-A]⁻¹ (obraz), Φ(t)=L⁻¹{[sI-A]⁻¹} (matice přechodu). Frobeniův = přímé programování; Jordanův = paralelní. Řiditelnost = z hodnosti kriteriální matice." },
-  { cat:"Regulace", q:"Regulace vs. Ovládání & veličiny w, e, u, v, y", a:"Regulace = uzavřená smyčka, zpětná vazba přítomna. Ovládání = otevřená smyčka, bez ZV. w = řídicí (žádaná), y = regulovaná (výstup), e = w-y = odchylka, u = akční, v = porucha." },
-  { cat:"Regulace", q:"Přenosy Go, Gw, Ge, Gv & obraz odchylky E(s)", a:"Go = Gr·G | Gw = Gr·G/(1+Gr·G) | Ge = 1/(1+Gr·G) | Gv = G/(1+Gr·G) | E(s) = W(s)·Ge(s) | Úkoly RO: Gw ≐ 1, Gv ≐ 0, lim e(t) = 0." },
-  { cat:"Regulace", q:"Statická přesnost (jaký regulátor pro nulovou odchylku)", a:"Konstantní vstup + soustava bez nul. pólu → I, PI, PID. Lineárně rostoucí vstup + soustava s 1 nul. pólem → I, PI, PID (celkem potřebujeme 2 nulové póly v Go)." },
-  { cat:"Regulátory", q:"Vzorce a Bodeho grafy regulátorů (P, I, PI, PD, PID)", a:"P: Kp | I: Ki/s | PI: Kp(Ti·s+1)/(Ti·s) (-20 dB/dek pak rovně) | Ideální PD: Kp(Td·s+1) | Reálný PD: Kp(Td·s+1)/(εs+1) (rovně, +20, rovně) | Ideální PID: Kp+Ki/s+Kd·s (vanička, roste dál) | Reálný PID: má filtr Tf·s+1 nebo εs+1 (vpravo se narovná)." },
-  { cat:"Kvalita", q:"LAFCH (Bode) zlomy, počáteční sklon, ω_Ř, Gm, Pm", a:"Počátek -20 dB/dek = nulový pól ve jmenovateli; +20 dB/dek = nulová nula v čitateli. Zlomy: +20 dB/dek z čitatele, -20 dB/dek ze jmenovatele. Vyšší ω_Ř = rychlejší děj. Požadavky: co největší ω_Ř + Pm = 30° až 60°." },
-  { cat:"Kvalita", q:"Integrální kritéria (lineární, kvadratické, ITAE)", a:"Lineární: ∫e(t)dt | Kvadratické: ∫e²(t)dt (LZE použít i když má odezva překmit!) | ITAE: ∫t·|e(t)|dt." },
-  { cat:"Diskretizace", q:"Vzorkování, kvantování, kódování, tvarování, LSB, Shannon-Kotělnik", a:"Vzorkování = odběr vzorků ze spojitého signálu. Kvantování = do kvantizačních stupňů. Kódování = stupně do kódu. Tvarování = diskrétní → spojitý (ZOH). LSB = Least Significant Bit. Shannon-Kotělnik: fs > 2·fmax." },
-  { cat:"Diskretizace", q:"ZOBD vs. DOBD vs. Tustin (lichoběžníková) & podsunutí A/Č", a:"ZOBD = rozdíl aktuální a minulé, konstantní úseky. DOBD = aktuální a budoucí. Tustin = bilineární transformace, přímkové úseky. Podsunutí A/Č: Ts ≃ T1/10 (T1 = největší čas. konstanta – pozor na variantu otázky v PDF!)." },
-  { cat:"Nelinearity", q:"5 statických charakteristik + co pro nelineární systémy nemá smysl", a:"Saturace (omezení nahoře/dole), Tření (skok se špičkou v 0), Hystereze (šikmý rovnoběžník), Relé (svislý obdélník), Pásmo necitlivosti (vodorovný úsek v 0). Nemá smysl: přenos v LT/Z, póly/nuly, přechodová/impulsová char. Řešení: numericky (rozložit stavovou rovnici na rovnice 1. řádu)." },
-  { cat:"Identifikace", q:"Analytická vs. experimentální & Offline vs. Online identifikace", a:"Analytická: výsledkem je diferenciální (diferenční) rovnice a stavový popis. Offline: nerekurzivní algoritmy, nejprve naměříme data pak jednorázově vyhodnotíme, potřebujeme všechna data v paměti." }
+  { cat:"Zkouška 25/26", q:"Dva systémy G₁=10/[(4s+1)(5s+1)] vs G₂=10/[(s+0,25)(s+0,2)]", a:"Mají TOTOŽNOU dobu ustálení! (Stejné póly -0,25 a -0,2; zesílení dobu ustálení nemění).", note:"Nová otázka ze zkoušky prosinec 2025!" },
+  { cat:"Zkouška 25/26", q:"Definice pojmu regulace", a:"Je proces, kterým se snažíme korigovat chování regulovaného systému tak, aby bylo dosaženo předepsané (požadované) hodnoty nebo průběhu výstupu." },
+  { cat:"Zkouška 25/26", q:"Vzorec X(s) = L⁻¹{φ(s)·x(0)} vyjadřuje:", a:"NEPLATÍ ANI JEDNA z ostatních odpovědí!", note:"CHYTÁK: vpravo je L⁻¹ (dává časovou funkci x(t)), ale vlevo je obraz X(s)!" },
+  { cat:"Zkouška 25/26", q:"Řešení lineárních i nelineárních úloh numerickými metodami", a:"Diferenciální rovnici rozdělím na stavovou a výstupní; je-li vyššího než 1. řádu, STAVOVOU rovnici rozložím na množinu dif. rovnic 1. řádu.", note:"CHYTÁK: výstupní rovnici NErozkládáme!" },
+  { cat:"Základy", q:"Kauzální, časově invariantní, statický, deterministický systém", a:"Kauzální: příčina→následek | Čas. invariantní: parametry se nemění v čase (stavy ano!) | Statický: okamžité hodnoty vstupu | Deterministický: příčině odpovídá vždy stejný následek." },
+  { cat:"Základy", q:"Systém se soustředěnými parametry & Lineární systém", a:"Soustředěné parametry: konečný počet stavů + konečný počet parametrů + ODE (všechny 3!). Lineární: superpozice = aditivita + homogenita." },
+  { cat:"Základy", q:"Řád diferenciální rovnice / BLACK-BOX / MIMO", a:"Řád = nejvyšší derivace výstupu = počet stavových veličin = počet integrátorů. Black-box = neznáme A,B,C,D, lze popsat ODE. MIMO = Multiple Input Multiple Output." },
+  { cat:"Transformace", q:"Laplaceovy obrazy & Věta o konečné hodnotě & Přenos", a:"Dirac→1 | Heaviside→1/s | k→k/s | kt→k/s² | kt²→Moodle: k/s³ (mat. 2k/s³). f(∞)=lim(s→0) s·F(s). Přenos G(s), G(z), G(jω) = poměr obrazů PŘI NULOVÝCH POČ. PODMÍNKÁCH (vnější popis)." },
+  { cat:"Charakteristiky", q:"Přechodová vs Impulsová, 63 % vs 72 %, Zesílení, Čas. konstanta v čitateli", a:"1. řád: 63,2 % | 2. řád: 72 % (při 63 % je 'Ani jedna'!). Zesílení K=(y(∞)-y(0))/(u(∞)-u(0)). Vztah čas. konstanty v ČITATELI a pólu NEEXISTUJE! Impulsová = derivace přechodové (jen pro lineární)." },
+  { cat:"Dynamika", q:"Diskrétní systém 1. řádu / Integrátor / Astatismus / Netlumený kmitavý", a:"Diskrétní 1. řádu MŮŽE kmitat (určuje koeficient ve ZV se zpožděním o 1 krok). Integrátor: přímka počátkem. Astatismus = počet nulových pólů. Netlumený kmitavý = ryze imaginární póly." },
+  { cat:"Stabilita", q:"Stabilita spojitý vs diskrétní, Nyquist, Michajlov", a:"Spojitý: Re(p)<0 | Diskrétní: uvnitř jednotkové kružnice (1 jednoduchý na kružnici = mez). Nyquist: stabilita UZAVŘENÉ z OTEVŘENÉ (chyták: graf uzavřené → neplatí ani jedna!). Michajlov: char. polynom uzavřené smyčky." },
+  { cat:"Stavový popis", q:"Matice A, B, C, D, Frobeniův vs Jordanův, Převod, Φ(s) vs Φ(t), Řiditelnost", a:"G(s)=C[sI-A]⁻¹B+D (vnitřní→vnější). Φ(s)=[sI-A]⁻¹ (obraz), Φ(t)=L⁻¹{[sI-A]⁻¹}. Frobeniův = přímé, Jordanův = paralelní. Řiditelnost/pozorovatelnost = hodnost kriteriální matice." },
+  { cat:"Regulace", q:"Přenosy Go, Gw, Ge, Gv, Statická přesnost, Regulátory & Bode", a:"Go=Gr·G, Gw=Go/(1+Go), Ge=1/(1+Go), Gv=G/(1+Go), E(s)=W(s)Ge(s). Nulová odchylka pro skok: I, PI, PID. Pro rampu (s 1 nul. pólem): I, PI, PID. Reálný PD/PID má filtr (εs+1) a vpravo se narovná." },
+  { cat:"Kvalita", q:"LAFCH zlomy, ω_Ř, Gm, Pm, Integrální kritéria", a:"Počátek -20 dB/dek = nulový pól (jmen.), +20 dB/dek = nulová nula (čit.). Zlomy: čitatel +20, jmenovatel -20. Vyšší ω_Ř = rychlejší děj. Pm = 30°–60°. Kvadratické Ik LZE použít i s překmitem!" },
+  { cat:"Diskretizace", q:"Vzorkování, Kvantování, Kódování, Tvarování, LSB, Shannon-Kotělnik, ZOBD/Tustin, Podsunutí", a:"Shannon-Kotělnik: fs > 2·fmax. LSB = nejmenší příznakový bit. ZOBD = aktuální−minulá, konst. úseky. Tustin = bilineární, přímkové úseky. Podsunutí A/Č: Ts ≃ T1/10 (T1 = největší τ)." },
+  { cat:"Nelinearity", q:"5 charakteristik & co pro nelineární systémy nemá smysl", a:"Saturace, Tření, Hystereze, Relé, Pásmo necitlivosti. Nemá smysl: přenos LT/Z, póly/nuly, přechodová/impulsová char." },
+  { cat:"Identifikace", q:"Analytická vs experimentální & Offline vs Online", a:"Analytická → dif. rovnice a stavový popis. Offline → nerekurzivní, jednorázově po naměření, nutná všechna data v paměti." }
 ];
 
 function renderTheory() {
   const q = (document.getElementById("theo-search").value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  const filtered = THEORY_DB.filter(item => {
-    const hay = (item.cat + " " + item.q + " " + item.a + " " + (item.note || "")).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    return hay.includes(q);
-  });
+  const filtered = THEORY_DB.filter(it => (it.cat+" "+it.q+" "+it.a+" "+(it.note||"")).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(q));
   document.getElementById("theo-count").innerText = `Zobrazeno ${filtered.length} z ${THEORY_DB.length} okruhů`;
   document.getElementById("theo-list").innerHTML = filtered.map(it => `
     <div class="theo-item">
@@ -1903,12 +1691,14 @@ function renderTheory() {
     </div>`).join("");
 }
 
-// Initial compute on load
-solvePID();
-solveSS();
+// Init all views
+startQuiz("exam20");
+renderOral();
 solveLuen();
 solveQual();
 solveEq();
+solveSS();
+solvePID();
 renderTheory();
 </script>
 </body>
